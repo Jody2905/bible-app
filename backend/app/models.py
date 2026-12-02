@@ -16,7 +16,6 @@ class CategorySummary(BaseModel):
     id: str
     type: Literal["feeling", "topic"]
     label: str
-    emoji: str
 
 
 class Verse(BaseModel):

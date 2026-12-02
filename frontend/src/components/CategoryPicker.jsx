@@ -10,7 +10,6 @@ export default function CategoryPicker({ categories, onPick, heading, headingLev
         {items.map((c) => (
           <li key={c.id}>
             <button type="button" className="chip" onClick={() => onPick(c.id)}>
-              <span className="chip-emoji" aria-hidden="true">{c.emoji}</span>
               {c.label}
             </button>
           </li>

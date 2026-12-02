@@ -93,12 +93,7 @@ export default function Results({ query, result, loading, error, categories, onP
 
       {query.kind === "text" && <p className="you-wrote">“{query.text}”</p>}
       <h1 className="page-title" tabIndex={-1} ref={titleRef}>
-        {matches.length > 1 ? "Here's what Scripture says" : (
-          <>
-            <span className="title-emoji" aria-hidden="true">{current.category.emoji}</span>
-            {current.category.label}
-          </>
-        )}
+        {matches.length > 1 ? "Here's what Scripture says" : current.category.label}
       </h1>
       {result.summary && <p className="lede">{result.summary}</p>}
 
@@ -115,7 +110,7 @@ export default function Results({ query, result, loading, error, categories, onP
               className="segment"
               onClick={() => setTab(i)}
             >
-              <span aria-hidden="true">{m.category.emoji}</span> {m.category.label}
+              {m.category.label}
             </button>
           ))}
         </div>
@@ -138,7 +133,7 @@ export default function Results({ query, result, loading, error, categories, onP
               document.getElementById("guidance-panel")?.scrollIntoView({ block: "start" });
             }}
           >
-            Next: {matches[tab + 1].category.emoji} {matches[tab + 1].category.label}
+            Next: {matches[tab + 1].category.label}
           </button>
         )}
       </div>

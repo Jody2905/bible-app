@@ -35,7 +35,6 @@ class Category:
     id: str
     type: str            # "feeling" or "topic"
     label: str
-    emoji: str
     summary: str         # e.g. "feeling anxious", used to build "You mentioned ..."
     keywords: list[str]
     intro: str
@@ -99,7 +98,7 @@ class Guidance:
         raw = json.loads(path.read_text(encoding="utf-8"))
         self.categories: list[Category] = [
             Category(
-                id=c["id"], type=c["type"], label=c["label"], emoji=c["emoji"],
+                id=c["id"], type=c["type"], label=c["label"],
                 summary=c["summary"], keywords=c["keywords"], intro=c["intro"],
                 verses=[VerseEntry(**v) for v in c["verses"]], prayer=c["prayer"],
             )

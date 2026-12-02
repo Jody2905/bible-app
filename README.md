@@ -4,7 +4,7 @@
 
 Abide is a Bible app for how you feel. Tell it what's on your heart in your own words, and it answers with Scripture, a plain-language explanation of each verse, and a prayer. You can also read the whole Bible chapter by chapter and take a short quiz after each one to help it stick. Switch between the **King James Version (KJV)** and the **World English Bible (WEB)** at any time.
 
-> **Status:** Phase 1 (backend) ✅  Phase 2 (frontend) ✅  Phase 3 (smarter matching, reader, quizzes, Abide redesign) ✅
+> **Status:** Phase 1 (backend) ✅  Phase 2 (frontend) ✅  Phase 3 (smarter matching, reader, quizzes, Abide redesign) ✅  Phase 4 (word-only choices, full-screen layout) ✅
 
 ## Features
 
@@ -14,6 +14,12 @@ Abide is a Bible app for how you feel. Tell it what's on your heart in your own 
 - 4 curated verses per feeling/topic, each with a short explanation, plus a prayer
 - "Read the whole chapter" on every verse jumps to it in the reader, highlighted
 - A gentle crisis screen with real help if someone writes about wanting to die or hurt themselves
+
+**Fits any screen**
+- Phones: one column with a floating tab bar
+- Tablets: choices in a 4-across grid
+- Laptops and wide monitors: the home screen splits into choices on the left and today's verse and your reading on the right; results show verses 2 across
+- Chapters and quizzes stay at a comfortable reading width, centred on the page
 
 **Read the Bible**
 - All 66 books and 1,189 chapters in KJV and WEB
@@ -130,5 +136,6 @@ Both translations are in the **public domain**: KJV (`eng-kjv.osis.xml`) and WEB
 - [x] **Phase 1:** FastAPI backend, KJV/WEB data, keyword matcher, curated guidance
 - [x] **Phase 2:** React frontend
 - [x] **Phase 3:** Smarter matching for longer sentences, Bible reader, chapter quizzes, progress and streaks, Abide redesign
-- [ ] **Phase 4:** Reading plans, save favourite verses, share a verse as an image
-- [ ] **Phase 5:** Deploy (backend on Render/Railway, frontend on Vercel/Netlify)
+- [x] **Phase 4:** Word-only feeling/topic choices (no emojis); layout that fills any screen, from phones to wide monitors
+- [ ] **Phase 5:** Reading plans, save favourite verses, share a verse as an image
+- [ ] **Phase 6:** Deploy (backend on Render/Railway, frontend on Vercel/Netlify)

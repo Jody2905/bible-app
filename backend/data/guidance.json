@@ -4,7 +4,6 @@
       "id": "anxious",
       "type": "feeling",
       "label": "Anxious",
-      "emoji": "😟",
       "keywords": [
         "anxious",
         "anxiety",
@@ -50,7 +49,6 @@
       "id": "sad",
       "type": "feeling",
       "label": "Sad",
-      "emoji": "😢",
       "keywords": [
         "sad",
         "sadness",
@@ -101,7 +99,6 @@
       "id": "lonely",
       "type": "feeling",
       "label": "Lonely",
-      "emoji": "🫂",
       "keywords": [
         "lonely",
         "loneliness",
@@ -144,7 +141,6 @@
       "id": "afraid",
       "type": "feeling",
       "label": "Afraid",
-      "emoji": "😨",
       "keywords": [
         "afraid",
         "fear",
@@ -186,7 +182,6 @@
       "id": "angry",
       "type": "feeling",
       "label": "Angry",
-      "emoji": "😠",
       "keywords": [
         "angry",
         "anger",
@@ -230,7 +225,6 @@
       "id": "weary",
       "type": "feeling",
       "label": "Tired & Weary",
-      "emoji": "😩",
       "keywords": [
         "tired",
         "weary",
@@ -275,7 +269,6 @@
       "id": "grieving",
       "type": "feeling",
       "label": "Grieving",
-      "emoji": "🕊️",
       "keywords": [
         "grief",
         "grieving",
@@ -320,7 +313,6 @@
       "id": "guilty",
       "type": "feeling",
       "label": "Guilty or Ashamed",
-      "emoji": "😔",
       "keywords": [
         "guilty",
         "guilt",
@@ -368,7 +360,6 @@
       "id": "discouraged",
       "type": "feeling",
       "label": "Discouraged",
-      "emoji": "😞",
       "keywords": [
         "discouraged",
         "hopeless",
@@ -418,7 +409,6 @@
       "id": "confused",
       "type": "feeling",
       "label": "Confused / Need Direction",
-      "emoji": "🧭",
       "keywords": [
         "confused",
         "confusion",
@@ -463,7 +453,6 @@
       "id": "grateful",
       "type": "feeling",
       "label": "Grateful",
-      "emoji": "🙏",
       "keywords": [
         "grateful",
         "gratitude",
@@ -503,7 +492,6 @@
       "id": "joyful",
       "type": "feeling",
       "label": "Happy & Joyful",
-      "emoji": "😊",
       "keywords": [
         "happy",
         "joy",
@@ -545,7 +533,6 @@
       "id": "forgiveness",
       "type": "topic",
       "label": "Forgiveness",
-      "emoji": "🤝",
       "keywords": [
         "forgive",
         "forgiveness",
@@ -588,7 +575,6 @@
       "id": "temptation",
       "type": "topic",
       "label": "Temptation",
-      "emoji": "🛡️",
       "summary": "struggling with temptation",
       "keywords": [
         "temptation",
@@ -647,7 +633,6 @@
       "id": "love",
       "type": "topic",
       "label": "Love",
-      "emoji": "❤️",
       "keywords": [
         "love",
         "loved",
@@ -691,7 +676,6 @@
       "id": "faith",
       "type": "topic",
       "label": "Faith & Doubt",
-      "emoji": "✝️",
       "keywords": [
         "faith",
         "believe",
@@ -733,7 +717,6 @@
       "id": "strength",
       "type": "topic",
       "label": "Strength",
-      "emoji": "💪",
       "keywords": [
         "strength",
         "strong",
@@ -778,7 +761,6 @@
       "id": "peace",
       "type": "topic",
       "label": "Peace",
-      "emoji": "🕊",
       "keywords": [
         "peace",
         "peaceful",
@@ -819,7 +801,6 @@
       "id": "healing",
       "type": "topic",
       "label": "Healing",
-      "emoji": "🩹",
       "keywords": [
         "healing",
         "heal",
@@ -866,7 +847,6 @@
       "id": "purpose",
       "type": "topic",
       "label": "Purpose",
-      "emoji": "🌱",
       "keywords": [
         "purpose",
         "meaning",
@@ -911,7 +891,6 @@
       "id": "patience",
       "type": "topic",
       "label": "Patience & Waiting",
-      "emoji": "⏳",
       "keywords": [
         "patience",
         "patient",

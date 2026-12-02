@@ -24,7 +24,7 @@ from .quiz import QuizMaker
 app = FastAPI(
     title="Abide API",
     description="Tell it how you feel or what's on your mind, and get Bible verses, explanations, and a prayer.",
-    version="0.3.0",
+    version="0.4.0",
 )
 
 # The React dev server (Phase 2) runs on a different port, so allow it to call the API.
@@ -50,7 +50,7 @@ def _translation(tid: str) -> Translation:
 
 
 def _summary(cat: Category) -> CategorySummary:
-    return CategorySummary(id=cat.id, type=cat.type, label=cat.label, emoji=cat.emoji)
+    return CategorySummary(id=cat.id, type=cat.type, label=cat.label)
 
 
 def _build_guidance(cat: Category, tid: str) -> GuidanceResponse:

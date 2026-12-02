@@ -33,7 +33,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { background: var(--night); color-scheme: dark; -webkit-text-size-adjust: 100%; }
+/* Type grows a little on big screens so the layout feels full, not tiny. */
+html { background: var(--night); color-scheme: dark; -webkit-text-size-adjust: 100%; font-size: clamp(100%, 0.9rem + 0.25vw, 112.5%); }
 
 body {
   margin: 0;
@@ -75,7 +76,7 @@ button { cursor: pointer; }
     radial-gradient(60rem 30rem at 50% -8rem, rgba(70, 98, 160, 0.35), transparent 75%);
 }
 
-.shell { position: relative; max-width: 46rem; margin: 0 auto; padding: 0 1.5rem; }
+.shell { position: relative; max-width: 80rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
 
 .header {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem;
@@ -140,7 +141,6 @@ main { padding: 2.5rem 0 4.5rem; animation: arrive 380ms var(--ease) both; }
   font-family: var(--serif); font-size: var(--step-3); font-weight: 500; line-height: 1.12; letter-spacing: -0.015em;
 }
 .page-title:focus { outline: none; }
-.title-emoji { font-size: 0.75em; }
 
 .lede { margin-top: 0.85rem; max-width: 36rem; font-size: var(--step-1); line-height: 1.55; color: var(--muted); }
 
@@ -194,15 +194,16 @@ main { padding: 2.5rem 0 4.5rem; animation: arrive 380ms var(--ease) both; }
 
 .pickers { display: grid; gap: 1.75rem; margin-top: 3rem; }
 .picker-heading { font-size: var(--step--1); font-weight: 600; color: var(--muted); margin-bottom: 0.75rem; }
-.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+/* Choices are word-only tiles that stretch to fill each row, whatever the screen width. */
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: 0.6rem; }
 .chip {
-  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.95rem;
-  border: 1px solid var(--line); border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.04);
-  font-size: 0.9375rem; transition: border-color 160ms, background 160ms, transform 140ms var(--ease);
+  display: flex; align-items: center; width: 100%; min-height: 3rem; padding: 0.7rem 1rem;
+  border: 1px solid var(--line); border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.04);
+  font-size: 0.9375rem; font-weight: 500; text-align: left; line-height: 1.3;
+  transition: border-color 160ms, background 160ms, transform 140ms var(--ease);
 }
 .chip:hover { border-color: rgba(216, 180, 106, 0.55); background: rgba(216, 180, 106, 0.08); }
 .chip:active { transform: scale(0.96); }
-.chip-emoji { font-size: 1.05em; line-height: 1; }
 
 /* ---------- Today ---------- */
 
@@ -230,7 +231,7 @@ main { padding: 2.5rem 0 4.5rem; animation: arrive 380ms var(--ease) both; }
 .ask-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.6rem; }
 .ask-hint { color: var(--muted); font-size: var(--step--1); max-width: 28rem; }
 
-.today-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem; margin-top: 3rem; }
+.today-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem; margin-top: 3rem; align-content: start; }
 .daily-text { font-family: var(--serif); font-size: var(--step-1); line-height: 1.6; }
 .daily-ref { margin-top: 0.7rem; color: var(--gold); font-size: var(--step--1); font-weight: 600; }
 .journey { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
@@ -247,7 +248,9 @@ main { padding: 2.5rem 0 4.5rem; animation: arrive 380ms var(--ease) both; }
 .panel { animation: arrive 320ms var(--ease) both; }
 
 .guidance-intro { margin-top: 1.75rem; max-width: 36rem; color: var(--muted); font-size: var(--step-1); line-height: 1.55; }
-.verse-list { display: grid; gap: 1rem; margin-top: 1.5rem; }
+/* One column on phones; two side by side once there is room (4 verses make a neat 2 x 2). */
+.verse-list { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.5rem; }
+@media (min-width: 900px) { .verse-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .verse-ref { font-size: var(--step--1); font-weight: 600; color: var(--gold); margin-bottom: 0.6rem; }
 .verse-text { font-family: var(--serif); font-size: var(--step-2); line-height: 1.5; letter-spacing: -0.005em; }
@@ -315,7 +318,7 @@ main { padding: 2.5rem 0 4.5rem; animation: arrive 380ms var(--ease) both; }
 .chapter-title { margin-top: 2rem; font-family: var(--serif); font-size: var(--step-3); font-weight: 500; letter-spacing: -0.015em; line-height: 1.1; }
 .chapter-sub { margin-top: 0.4rem; color: var(--muted); font-size: var(--step--1); }
 
-.scripture { margin-top: 2rem; max-width: 38rem; font-family: var(--serif); line-height: 1.85; }
+.scripture { margin-top: 2rem; font-family: var(--serif); line-height: 1.85; }
 .scripture.size-s { font-size: 1.0625rem; }
 .scripture.size-m { font-size: 1.1875rem; }
 .scripture.size-l { font-size: 1.375rem; }
@@ -402,6 +405,29 @@ main { padding: 2.5rem 0 4.5rem; animation: arrive 380ms var(--ease) both; }
 }
 @keyframes ring { from { transform: scale(0.85); opacity: 0; } }
 
+/* ---------- Wide screens ---------- */
+
+/* Reading and quizzes keep a comfortable line length, centred in the page. */
+.page-chapter, .page-quiz { max-width: 48rem; margin: 0 auto; }
+
+@media (min-width: 1024px) {
+  .today {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(18rem, 1fr);
+    grid-template-areas: "hero hero" "pickers side";
+    column-gap: 3rem;
+  }
+  .today > .hero { grid-area: hero; }
+  .today > .pickers, .today > .notice { grid-area: pickers; align-self: start; }
+  .today > .today-grid {
+    grid-area: side; grid-template-columns: 1fr; position: sticky; top: 1.5rem;
+  }
+  .ask { max-width: 60rem; margin: 0 auto; }
+
+  .page-results .prayer, .page-results .guidance-intro { max-width: none; }
+  .page-results .prayer-text { max-width: 60rem; }
+}
+
 /* ---------- Phones ---------- */
 
 @media (max-width: 680px) {
@@ -429,6 +455,7 @@ main { padding: 2.5rem 0 4.5rem; animation: arrive 380ms var(--ease) both; }
   .books-controls { flex-direction: column; align-items: stretch; }
   .search input { width: 100%; }
   .book-grid { grid-template-columns: repeat(2, 1fr); }
+  .chips { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
