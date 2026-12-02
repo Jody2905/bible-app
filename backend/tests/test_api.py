@@ -52,6 +52,32 @@ def test_matcher_picks_expected_category(text, expected):
     assert guidance.match(text).category.id == expected
 
 
+@pytest.mark.parametrize("text,expected", [
+    ("I feel anxious because I might fall back into sin", ["anxious", "temptation"]),
+    ("My mom passed away and I feel so alone", ["grieving", "lonely"]),
+    ("I keep worrying about my future", ["anxious", "purpose"]),
+    ("I lost my job and feel like a failure", ["discouraged", "guilty"]),
+])
+def test_longer_sentences_find_two_matches(text, expected):
+    assert [h.category.id for h in guidance.match(text).hits] == expected
+
+
+def test_word_endings_match():
+    for text in ["I'm worried", "so many worries", "I keep worrying"]:
+        assert guidance.match(text).category.id == "anxious"
+
+
+def test_negation_is_respected():
+    assert guidance.match("I'm not happy").category.id == "sad"
+    assert guidance.match("I'm not angry anymore").category is None
+
+
+def test_longer_phrase_claims_its_words():
+    # "sin" belongs to "fall back into sin" (Temptation), so Guilty shouldn't also fire
+    ids = [h.category.id for h in guidance.match("I'm scared I'll fall back into sin").hits]
+    assert "guilty" not in ids and "temptation" in ids
+
+
 def test_whole_word_matching():
     # "sad" shouldn't fire inside "saddle"
     assert guidance.match("I bought a saddle").category is None
@@ -71,7 +97,7 @@ def test_health():
 def test_categories_filter():
     feelings = client.get("/api/categories?type=feeling").json()
     assert feelings and all(c["type"] == "feeling" for c in feelings)
-    assert len(client.get("/api/categories").json()) == 20
+    assert len(client.get("/api/categories").json()) == 21
 
 
 def test_guidance_endpoint_switches_translation():
@@ -98,9 +124,16 @@ def test_match_endpoint():
     assert "anxious" in r["matched_keywords"]
 
 
+def test_match_endpoint_returns_two_matches_and_summary():
+    r = client.post("/api/match", json={"text": "I feel anxious because I might fall back into sin"}).json()
+    assert [m["category"]["id"] for m in r["matches"]] == ["anxious", "temptation"]
+    assert r["summary"] == "You mentioned feeling anxious and struggling with temptation."
+    assert r["guidance"] == r["matches"][0]
+
+
 def test_match_no_match_returns_choices():
     r = client.post("/api/match", json={"text": "purple elephants"}).json()
-    assert r["matched"] is False and len(r["also_consider"]) == 20
+    assert r["matched"] is False and len(r["also_consider"]) == 21
 
 
 def test_match_crisis_response():
@@ -118,3 +151,50 @@ def test_verse_endpoint():
 def test_verse_of_the_day():
     r = client.get("/api/verse-of-the-day").json()
     assert r["reference"] and r["text"]
+
+
+# --- Reader & quiz -----------------------------------------------------------
+
+def test_books():
+    books = client.get("/api/books").json()
+    assert len(books) == 66 and sum(b["chapters"] for b in books) == 1189
+    assert books[0]["testament"] == "old" and books[39] == {"name": "Matthew", "testament": "new", "chapters": 28}
+
+
+def test_chapter_and_navigation():
+    r = client.get("/api/chapter/John/3?translation=web").json()
+    assert r["title"] == "John 3" and len(r["verses"]) == 36
+    assert r["verses"][15]["number"] == 16 and "one and only Son" in r["verses"][15]["text"]
+    assert r["previous"] == {"book": "John", "chapter": 2} and r["next"] == {"book": "John", "chapter": 4}
+    assert r["has_hand_written_quiz"] is True
+
+
+def test_chapter_crosses_books_and_aliases():
+    r = client.get("/api/chapter/psalm/150").json()
+    assert r["title"] == "Psalm 150" and r["next"] == {"book": "Proverbs", "chapter": 1}
+    assert client.get("/api/chapter/Genesis/1").json()["previous"] is None
+    assert client.get("/api/chapter/Genesis/51").status_code == 404
+
+
+def test_quiz_uses_hand_written_questions_first():
+    q = client.get("/api/quiz/John/3").json()["questions"]
+    assert len(q) == 5
+    assert [x["kind"] for x in q[:3]] == ["meaning"] * 3
+    first = q[0]
+    assert first["options"][first["answer_index"]] == "Nicodemus"
+
+
+def test_quiz_is_stable_and_well_formed():
+    a = client.get("/api/quiz/Leviticus/11?translation=kjv").json()
+    b = client.get("/api/quiz/Leviticus/11?translation=kjv").json()
+    assert a == b
+    for q in a["questions"]:
+        assert len(q["options"]) == 4 and len(set(q["options"])) == 4
+        assert 0 <= q["answer_index"] < 4 and q["explanation"]
+        if q["kind"] == "fill_blank":
+            assert "_____" in q["passage"]
+
+
+def test_quiz_for_very_short_chapter():
+    q = client.get("/api/quiz/Psalm/117").json()["questions"]
+    assert 1 <= len(q) <= 5

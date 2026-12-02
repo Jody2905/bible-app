@@ -15,14 +15,16 @@ from fastapi.middleware.cors import CORSMiddleware
 from .bible import TRANSLATIONS, Bible, BibleReferenceError
 from .guidance import Category, Guidance
 from .models import (
-    CategorySummary, CrisisResponse, GuidanceResponse, MatchRequest, MatchResponse,
-    PassageResponse, Translation, TranslationId, Verse,
+    BookOut, CategorySummary, ChapterLink, ChapterResponse, ChapterVerse, CrisisResponse,
+    GuidanceResponse, MatchRequest, MatchResponse, PassageResponse, QuizQuestion, QuizResponse,
+    Translation, TranslationId, Verse,
 )
+from .quiz import QuizMaker
 
 app = FastAPI(
-    title="Bible App API",
+    title="Abide API",
     description="Tell it how you feel or what's on your mind, and get Bible verses, explanations, and a prayer.",
-    version="0.2.0",
+    version="0.3.0",
 )
 
 # The React dev server (Phase 2) runs on a different port, so allow it to call the API.
@@ -36,6 +38,11 @@ app.add_middleware(
 
 bible = Bible()
 guidance = Guidance()
+quizzes = QuizMaker(bible)
+
+
+def _title(book: str, chapter: int) -> str:
+    return f"{'Psalm' if book == 'Psalms' else book} {chapter}"
 
 
 def _translation(tid: str) -> Translation:
@@ -91,17 +98,21 @@ def match(req: MatchRequest):
         )
 
     result = guidance.match(req.text)
-    if not result.category:
+    if not result.hits:
         return MatchResponse(
             matched=False,
             message="I couldn't quite tell what you're feeling. Pick one of these to get started.",
             also_consider=[_summary(c) for c in guidance.categories],
         )
 
+    matches = [_build_guidance(h.category, req.translation) for h in result.hits]
+    phrases = [h.category.summary for h in result.hits]
     return MatchResponse(
         matched=True,
+        summary=f"You mentioned {' and '.join(phrases)}.",
         matched_keywords=result.matched_keywords,
-        guidance=_build_guidance(result.category, req.translation),
+        guidance=matches[0],
+        matches=matches,
         also_consider=[_summary(c) for c in result.runners_up],
     )
 
@@ -123,3 +134,40 @@ def verse_of_the_day(translation: TranslationId = "kjv"):
     entry = random.Random(date.today().toordinal()).choice(entries)
     p = bible.get_passage(entry.ref, translation)
     return Verse(reference=p.reference, text=p.text, note=entry.note)
+
+
+# --- Bible reader ------------------------------------------------------------
+
+@app.get("/api/books", response_model=list[BookOut], tags=["reader"])
+def list_books():
+    return [BookOut(name=b.name, testament=b.testament, chapters=b.chapters) for b in bible.books]
+
+
+@app.get("/api/chapter/{book}/{chapter}", response_model=ChapterResponse, tags=["reader"])
+def get_chapter(book: str, chapter: int, translation: TranslationId = "kjv"):
+    try:
+        ch = bible.get_chapter(book, chapter, translation)
+    except BibleReferenceError as e:
+        raise HTTPException(404, str(e))
+    link = lambda r: ChapterLink(book=r.book, chapter=r.chapter) if r else None
+    return ChapterResponse(
+        book=ch.book, chapter=ch.chapter, title=_title(ch.book, ch.chapter),
+        translation=_translation(translation),
+        verses=[ChapterVerse(number=n, text=t) for n, t in ch.verses],
+        previous=link(ch.previous), next=link(ch.next),
+        has_hand_written_quiz=quizzes.has_hand_written(ch.book, ch.chapter),
+    )
+
+
+@app.get("/api/quiz/{book}/{chapter}", response_model=QuizResponse, tags=["reader"])
+def get_quiz(book: str, chapter: int, translation: TranslationId = "kjv"):
+    """A 5-question quiz for any chapter. Answers are included so the app can give instant feedback."""
+    try:
+        ch, questions = quizzes.make(book, chapter, translation)
+    except BibleReferenceError as e:
+        raise HTTPException(404, str(e))
+    return QuizResponse(
+        book=ch.book, chapter=ch.chapter, title=_title(ch.book, ch.chapter),
+        translation=_translation(translation),
+        questions=[QuizQuestion(**q.__dict__) for q in questions],
+    )

@@ -36,6 +36,32 @@ class BibleReferenceError(ValueError):
     """Raised when a reference can't be parsed or doesn't exist."""
 
 
+NEW_TESTAMENT_START = "Matthew"
+
+
+@dataclass
+class BookInfo:
+    name: str
+    testament: str      # "old" or "new"
+    chapters: int
+
+
+@dataclass
+class ChapterRef:
+    book: str
+    chapter: int
+
+
+@dataclass
+class Chapter:
+    book: str
+    chapter: int
+    translation: str
+    verses: list[tuple[int, str]]    # (verse number, text); blank verses are left out
+    previous: ChapterRef | None
+    next: ChapterRef | None
+
+
 @dataclass
 class Passage:
     reference: str          # normalised, e.g. "Philippians 4:6-7"
@@ -61,6 +87,16 @@ class Bible:
         for alias, name in BOOK_ALIASES.items():
             self._lookup[self._key(alias)] = name
 
+        nt = self.book_names.index(NEW_TESTAMENT_START)
+        first = self._books[next(iter(TRANSLATIONS))]
+        self.books = [
+            BookInfo(n, "old" if i < nt else "new", len(first[n]))
+            for i, n in enumerate(self.book_names)
+        ]
+        # Every chapter in order, for previous/next navigation.
+        self._chapter_order = [(b.name, c) for b in self.books for c in range(1, b.chapters + 1)]
+        self._chapter_index = {key: i for i, key in enumerate(self._chapter_order)}
+
     @staticmethod
     def _key(name: str) -> str:
         return re.sub(r"[^a-z0-9]", "", name.lower())
@@ -70,6 +106,20 @@ class Bible:
         if not book:
             raise BibleReferenceError(f"Unknown book: {name!r}")
         return book
+
+    def get_chapter(self, book: str, chapter: int, translation: str = "kjv") -> Chapter:
+        translation = translation.lower()
+        if translation not in TRANSLATIONS:
+            raise BibleReferenceError(f"Unknown translation: {translation!r}")
+        name = self.resolve_book(book)
+        chapters = self._books[translation][name]
+        if not 1 <= chapter <= len(chapters):
+            raise BibleReferenceError(f"{name} has {len(chapters)} chapters")
+        verses = [(i + 1, t) for i, t in enumerate(chapters[chapter - 1]) if t]
+        i = self._chapter_index[(name, chapter)]
+        prev_ref = ChapterRef(*self._chapter_order[i - 1]) if i > 0 else None
+        next_ref = ChapterRef(*self._chapter_order[i + 1]) if i + 1 < len(self._chapter_order) else None
+        return Chapter(name, chapter, translation, verses, prev_ref, next_ref)
 
     def get_passage(self, reference: str, translation: str = "kjv") -> Passage:
         translation = translation.lower()

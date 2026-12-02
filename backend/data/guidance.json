@@ -20,7 +20,9 @@
         "uneasy",
         "on edge",
         "can't stop thinking",
-        "overthinking"
+        "overthinking",
+        "what if",
+        "fear the worst"
       ],
       "intro": "Worry has a way of making the future feel heavier than today. These verses invite you to hand that weight to God, one thing at a time.",
       "verses": [
@@ -41,7 +43,8 @@
           "note": "Peace grows where our attention rests. Keeping your mind on God, rather than on every 'what if', brings a steady kind of calm."
         }
       ],
-      "prayer": "Lord, my mind is racing and my heart feels heavy. I bring You every worry I'm holding, especially the ones I keep picking back up. Thank You that You care for me. Please give me Your peace that goes beyond what I can understand, and help me take today one step at a time. Amen."
+      "prayer": "Lord, my mind is racing and my heart feels heavy. I bring You every worry I'm holding, especially the ones I keep picking back up. Thank You that You care for me. Please give me Your peace that goes beyond what I can understand, and help me take today one step at a time. Amen.",
+      "summary": "feeling anxious"
     },
     {
       "id": "sad",
@@ -65,7 +68,12 @@
         "blue",
         "miserable",
         "hurt",
-        "hurting"
+        "hurting",
+        "not happy",
+        "not okay",
+        "not ok",
+        "not doing well",
+        "not good"
       ],
       "intro": "Sadness isn't a sign of weak faith. Scripture is full of people who wept, and God met them right there.",
       "verses": [
@@ -86,7 +94,8 @@
           "note": "This is the end of the story: a day when God Himself wipes away every tear and sorrow is gone for good."
         }
       ],
-      "prayer": "Father, I feel sad and I don't always have words for it. Thank You that You are close to the brokenhearted, which means You are close to me right now. Hold me in this season, comfort me, and remind me that joy will come again. Amen."
+      "prayer": "Father, I feel sad and I don't always have words for it. Thank You that You are close to the brokenhearted, which means You are close to me right now. Hold me in this season, comfort me, and remind me that joy will come again. Amen.",
+      "summary": "feeling sad"
     },
     {
       "id": "lonely",
@@ -128,7 +137,8 @@
           "note": "Jesus' last words in Matthew are a promise: 'I am with you always.' That includes today."
         }
       ],
-      "prayer": "Lord, I feel alone right now. Thank You that You see me and that You promised never to leave me. Be close to me today. Please bring good, faithful people into my life, and give me the courage to reach out too. Amen."
+      "prayer": "Lord, I feel alone right now. Thank You that You see me and that You promised never to leave me. Be close to me today. Please bring good, faithful people into my life, and give me the courage to reach out too. Amen.",
+      "summary": "feeling lonely"
     },
     {
       "id": "afraid",
@@ -169,7 +179,8 @@
           "note": "Fear doesn't come from God. What He gives instead is power, love, and a sound, steady mind."
         }
       ],
-      "prayer": "God, I'm afraid. I give You this fear and ask You to be my strength. Thank You that You are with me and You are holding me up. Replace my fear with Your peace and help me trust You with what I can't control. Amen."
+      "prayer": "God, I'm afraid. I give You this fear and ask You to be my strength. Thank You that You are with me and You are holding me up. Replace my fear with Your peace and help me trust You with what I can't control. Amen.",
+      "summary": "feeling afraid"
     },
     {
       "id": "angry",
@@ -212,7 +223,8 @@
           "note": "Letting go of anger isn't weakness. Holding on to it mostly ends up hurting you."
         }
       ],
-      "prayer": "Lord, I'm angry and I feel it all through me. Help me not to say or do something I'll regret. Slow me down, help me listen, and show me what's really underneath this. Where I've been wronged, I trust You with justice. Give me Your peace. Amen."
+      "prayer": "Lord, I'm angry and I feel it all through me. Help me not to say or do something I'll regret. Slow me down, help me listen, and show me what's really underneath this. Where I've been wronged, I trust You with justice. Give me Your peace. Amen.",
+      "summary": "feeling angry"
     },
     {
       "id": "weary",
@@ -256,7 +268,8 @@
           "note": "Doing good can be tiring. This is encouragement to keep going: the harvest is coming if you don't quit."
         }
       ],
-      "prayer": "Jesus, I'm tired in my body and in my soul. I come to You for the rest You promised. Take what's too heavy for me, renew my strength, and help me know what to put down and what to keep carrying. Amen."
+      "prayer": "Jesus, I'm tired in my body and in my soul. I come to You for the rest You promised. Take what's too heavy for me, renew my strength, and help me know what to put down and what to keep carrying. Amen.",
+      "summary": "feeling tired and worn out"
     },
     {
       "id": "grieving",
@@ -300,7 +313,8 @@
           "note": "Christians still grieve, but not 'as those who have no hope.' Because Jesus rose, we have hope of being reunited."
         }
       ],
-      "prayer": "Lord, my heart is aching from this loss. Thank You that You understand grief and that You are near to me in it. Comfort me, bind up my broken heart, and hold my memories gently. Fill me with the hope that death is not the end. Amen."
+      "prayer": "Lord, my heart is aching from this loss. Thank You that You understand grief and that You are near to me in it. Comfort me, bind up my broken heart, and hold my memories gently. Fill me with the hope that death is not the end. Amen.",
+      "summary": "grieving a loss"
     },
     {
       "id": "guilty",
@@ -323,7 +337,10 @@
         "failed",
         "unworthy",
         "not good enough",
-        "can't forgive myself"
+        "can't forgive myself",
+        "feel dirty",
+        "let god down",
+        "disappointed god"
       ],
       "intro": "Guilt can push us away from God, but His heart is to bring us back. These verses show how complete His forgiveness is.",
       "verses": [
@@ -344,7 +361,8 @@
           "note": "God Himself invites us to talk it through, and promises that even the deepest stains can be washed white."
         }
       ],
-      "prayer": "Father, I've done things I'm not proud of, and I feel the weight of them. I confess them to You now. Thank You that You are faithful to forgive and that in Jesus there is no condemnation. Help me receive Your forgiveness, make things right where I can, and walk forward in freedom. Amen."
+      "prayer": "Father, I've done things I'm not proud of, and I feel the weight of them. I confess them to You now. Thank You that You are faithful to forgive and that in Jesus there is no condemnation. Help me receive Your forgiveness, make things right where I can, and walk forward in freedom. Amen.",
+      "summary": "carrying guilt or shame"
     },
     {
       "id": "discouraged",
@@ -365,7 +383,14 @@
         "rejection",
         "disappointed",
         "disappointment",
-        "no way out"
+        "no way out",
+        "lost my job",
+        "lost job",
+        "fired",
+        "laid off",
+        "unemployed",
+        "failed my exam",
+        "failed exam"
       ],
       "intro": "When plans fall apart and progress feels slow, it's easy to lose heart. These verses lift your eyes to the God who isn't finished yet.",
       "verses": [
@@ -386,7 +411,8 @@
           "note": "God is called 'the God of hope.' This is a prayer that He would fill you with joy and peace until you overflow with hope."
         }
       ],
-      "prayer": "God of hope, I feel discouraged and it's hard to see the way forward. Remind me that You are still working, even when I can't see it. Give me courage for the next step and fill me with Your joy and peace until I overflow with hope again. Amen."
+      "prayer": "God of hope, I feel discouraged and it's hard to see the way forward. Remind me that You are still working, even when I can't see it. Give me courage for the next step and fill me with Your joy and peace until I overflow with hope again. Amen.",
+      "summary": "feeling discouraged"
     },
     {
       "id": "confused",
@@ -430,7 +456,8 @@
           "note": "A lamp lights up the next few steps, not the whole road. God's Word often guides that way: enough light for now."
         }
       ],
-      "prayer": "Lord, I don't know which way to go. I need Your wisdom, and You said You give it generously when we ask. Help me trust You more than my own understanding. Light up my next step, close the wrong doors, and give me peace about the right one. Amen."
+      "prayer": "Lord, I don't know which way to go. I need Your wisdom, and You said You give it generously when we ask. Help me trust You more than my own understanding. Light up my next step, close the wrong doors, and give me peace about the right one. Amen.",
+      "summary": "needing direction"
     },
     {
       "id": "grateful",
@@ -469,7 +496,8 @@
           "note": "Thanksgiving is described as the gate into God's presence. Gratitude draws you close to Him."
         }
       ],
-      "prayer": "Father, thank You! You have been so good to me. Thank You for every blessing, the big ones and the ones I usually overlook. Help me keep a thankful heart, notice Your goodness every day, and share it with others. Amen."
+      "prayer": "Father, thank You! You have been so good to me. Thank You for every blessing, the big ones and the ones I usually overlook. Help me keep a thankful heart, notice Your goodness every day, and share it with others. Amen.",
+      "summary": "feeling grateful"
     },
     {
       "id": "joyful",
@@ -510,7 +538,8 @@
           "note": "The joy of the Lord is strength. Enjoy this season, and let it strengthen you for the days ahead."
         }
       ],
-      "prayer": "Lord, my heart is full today and I want to thank You for it. This is a day You have made, and I rejoice in it. Thank You for every good thing. Let my joy point back to You and spill over to the people around me. Amen."
+      "prayer": "Lord, my heart is full today and I want to thank You for it. This is a day You have made, and I rejoice in it. Thank You for every good thing. Let my joy point back to You and spill over to the people around me. Amen.",
+      "summary": "feeling joyful"
     },
     {
       "id": "forgiveness",
@@ -552,7 +581,67 @@
           "note": "Peter offered seven times as generous. Jesus said seventy times seven: forgiveness isn't something we keep count of."
         }
       ],
-      "prayer": "Lord, You know who has hurt me and how much. Forgiving them feels hard. Thank You for forgiving me so completely. Help me release this hurt and this person to You. Heal what was broken in me, and give me wisdom about what to do next. Amen."
+      "prayer": "Lord, You know who has hurt me and how much. Forgiving them feels hard. Thank You for forgiving me so completely. Help me release this hurt and this person to You. Heal what was broken in me, and give me wisdom about what to do next. Amen.",
+      "summary": "wrestling with forgiveness"
+    },
+    {
+      "id": "temptation",
+      "type": "topic",
+      "label": "Temptation",
+      "emoji": "🛡️",
+      "summary": "struggling with temptation",
+      "keywords": [
+        "temptation",
+        "temptations",
+        "tempted",
+        "tempt",
+        "tempting",
+        "fall back into sin",
+        "fall back",
+        "fall into sin",
+        "backslide",
+        "backsliding",
+        "backslidden",
+        "relapse",
+        "struggling with sin",
+        "struggle with sin",
+        "same sin",
+        "same sins",
+        "keep sinning",
+        "can't stop sinning",
+        "old habits",
+        "bad habit",
+        "bad habits",
+        "addiction",
+        "addicted",
+        "lust",
+        "lustful",
+        "pornography",
+        "porn",
+        "resist",
+        "weak flesh",
+        "give in"
+      ],
+      "intro": "Struggling with the same temptation again can make you feel like a failure. You're not. God knows the fight, and He offers a way through it.",
+      "verses": [
+        {
+          "ref": "1 Corinthians 10:13",
+          "note": "Your struggle isn't unusual, and it isn't bigger than God. With every temptation He also provides a way out, so you're never trapped."
+        },
+        {
+          "ref": "James 4:7-8",
+          "note": "Resisting starts with drawing near to God. As you move toward Him, He moves toward you, and temptation loses its grip."
+        },
+        {
+          "ref": "Hebrews 4:15-16",
+          "note": "Jesus was tempted in every way we are, yet never sinned. He understands, so you can come to Him boldly for help right when you need it."
+        },
+        {
+          "ref": "Philippians 1:6",
+          "note": "God doesn't give up on unfinished work. The change He started in you, He will carry on to completion."
+        }
+      ],
+      "prayer": "Lord, You know the temptation I keep facing and how weak I feel against it. Thank You that You understand and that You always provide a way out. Give me strength to resist, wisdom to avoid what pulls me back, and people who can walk with me. When I stumble, help me run back to You, not away. Finish the good work You started in me. Amen."
     },
     {
       "id": "love",
@@ -595,7 +684,8 @@
           "note": "Jesus' command is to love each other the way He loves us: sacrificially and without conditions."
         }
       ],
-      "prayer": "God, thank You that You love me completely and nothing can separate me from Your love. Teach me to love others the way You love me: with patience, kindness, and grace. Bless my relationships and help me reflect Your love in them. Amen."
+      "prayer": "God, thank You that You love me completely and nothing can separate me from Your love. Teach me to love others the way You love me: with patience, kindness, and grace. Bless my relationships and help me reflect Your love in them. Amen.",
+      "summary": "thinking about love"
     },
     {
       "id": "faith",
@@ -636,7 +726,8 @@
           "note": "Even faith as small as a mustard seed can move mountains. It's the size of your God that matters, not the size of your faith."
         }
       ],
-      "prayer": "Lord, I believe; help my unbelief. You know my questions and my doubts. Thank You that You aren't afraid of them. Grow my faith as I read Your Word, and help me trust You more each day. Amen."
+      "prayer": "Lord, I believe; help my unbelief. You know my questions and my doubts. Thank You that You aren't afraid of them. Grow my faith as I read Your Word, and help me trust You more each day. Amen.",
+      "summary": "wrestling with faith"
     },
     {
       "id": "strength",
@@ -680,7 +771,8 @@
           "note": "Be strong 'in the Lord.' The strength comes from Him, so you don't have to manufacture it yourself."
         }
       ],
-      "prayer": "Lord, what's in front of me feels bigger than I am. I need Your strength. Thank You that You give power to the weak and that You are my help in trouble. Steady me, give me courage, and carry me through. Amen."
+      "prayer": "Lord, what's in front of me feels bigger than I am. I need Your strength. Thank You that You give power to the weak and that You are my help in trouble. Steady me, give me courage, and carry me through. Amen.",
+      "summary": "needing strength"
     },
     {
       "id": "peace",
@@ -720,7 +812,8 @@
           "note": "A verse for bedtime: you can lie down and sleep in peace, because God is the one keeping you safe."
         }
       ],
-      "prayer": "Lord Jesus, I need Your peace. Quiet the noise in my mind and calm my heart. Thank You that Your peace doesn't depend on my circumstances. Let it rule in my heart today, and help me rest in You tonight. Amen."
+      "prayer": "Lord Jesus, I need Your peace. Quiet the noise in my mind and calm my heart. Thank You that Your peace doesn't depend on my circumstances. Let it rule in my heart today, and help me rest in You tonight. Amen.",
+      "summary": "longing for peace"
     },
     {
       "id": "healing",
@@ -766,7 +859,8 @@
           "note": "John's prayer for his friend was for good health in body and soul. God cares about both."
         }
       ],
-      "prayer": "Lord, You are the God who heals. I bring this pain and sickness to You. Please bring healing, strength, and comfort. Guide the doctors and everyone caring for me or my loved one. Whatever happens, help me trust that You are near and You are good. Amen."
+      "prayer": "Lord, You are the God who heals. I bring this pain and sickness to You. Please bring healing, strength, and comfort. Guide the doctors and everyone caring for me or my loved one. Whatever happens, help me trust that You are near and You are good. Amen.",
+      "summary": "needing healing"
     },
     {
       "id": "purpose",
@@ -810,7 +904,8 @@
           "note": "When you're unsure of the big picture, start here: do justice, love mercy, and walk humbly with God."
         }
       ],
-      "prayer": "Father, thank You that You made me on purpose and for a purpose. When I'm unsure of my path, remind me of my worth in You. Show me the good works You've prepared for me, and help me do my work today wholeheartedly, as for You. Amen."
+      "prayer": "Father, thank You that You made me on purpose and for a purpose. When I'm unsure of my path, remind me of my worth in You. Show me the good works You've prepared for me, and help me do my work today wholeheartedly, as for You. Amen.",
+      "summary": "searching for purpose"
     },
     {
       "id": "patience",
@@ -851,7 +946,8 @@
           "note": "There's a season for everything. The season you're in now isn't the only one you'll ever have."
         }
       ],
-      "prayer": "Lord, waiting is hard and I don't understand Your timing. Give me patience and courage while I wait. Help me trust that You are good and that You are working even now. Keep me hopeful and keep me praying. Amen."
+      "prayer": "Lord, waiting is hard and I don't understand Your timing. Give me patience and courage while I wait. Help me trust that You are good and that You are working even now. Keep me hopeful and keep me praying. Amen.",
+      "summary": "waiting on God"
     }
   ],
   "crisis": {

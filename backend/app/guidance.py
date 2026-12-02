@@ -1,4 +1,15 @@
-"""Curated feelings/topics and the rule-based matcher that picks one from free text."""
+"""Curated feelings/topics and the rule-based matcher that reads what the user typed.
+
+How matching works (still rules, no AI):
+  1. Split the text into words and reduce each to a simple stem, so "worried",
+     "worries" and "worrying" all match the keyword "worry".
+  2. Look for every keyword phrase, longest phrases first. Words already used by a
+     longer phrase can't be reused, so "fall back into sin" counts for Temptation
+     and the word "sin" doesn't also count for Guilty.
+  3. Skip a keyword if it's negated just before it ("I'm not happy").
+  4. Score each category (longer phrases score more) and return the top two, so
+     "I feel anxious because I might fall back into sin" gives Anxious + Temptation.
+"""
 
 import json
 import re
@@ -6,6 +17,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 GUIDANCE_FILE = Path(__file__).resolve().parent.parent / "data" / "guidance.json"
+
+NEGATIONS = {"not", "no", "never", "dont", "don't", "isnt", "isn't", "arent", "aren't",
+             "wasnt", "wasn't", "barely", "hardly", "nor", "without"}
+NEGATION_WINDOW = 3     # how many words before a keyword we check for "not", "never", ...
+MAX_MATCHES = 2         # how many feelings/topics one message can return
 
 
 @dataclass
@@ -20,6 +36,7 @@ class Category:
     type: str            # "feeling" or "topic"
     label: str
     emoji: str
+    summary: str         # e.g. "feeling anxious", used to build "You mentioned ..."
     keywords: list[str]
     intro: str
     verses: list[VerseEntry]
@@ -27,21 +44,54 @@ class Category:
 
 
 @dataclass
-class MatchResult:
-    category: Category | None
+class Hit:
+    category: Category
     score: int
-    matched_keywords: list[str] = field(default_factory=list)
+    keywords: list[str]
+    first_position: int  # where in the text it was first mentioned
+
+
+@dataclass
+class MatchResult:
+    hits: list[Hit] = field(default_factory=list)       # best matches, in the order mentioned
     runners_up: list[Category] = field(default_factory=list)
 
+    @property
+    def category(self) -> Category | None:
+        return self.hits[0].category if self.hits else None
 
-def _normalise(text: str) -> str:
-    text = text.lower().replace("’", "'")
-    return re.sub(r"\s+", " ", text).strip()
+    @property
+    def matched_keywords(self) -> list[str]:
+        return [k for h in self.hits for k in h.keywords]
 
 
-def _phrase_pattern(phrase: str) -> re.Pattern:
-    # Whole-word / whole-phrase match, so "sad" doesn't match "saddle".
-    return re.compile(r"(?<![a-z'])" + re.escape(_normalise(phrase)) + r"(?![a-z])")
+def stem(word: str) -> str:
+    """A tiny suffix-stripper. It doesn't need to be correct English, only consistent,
+    because keywords and user text go through the same function."""
+    w = word.lower().replace("’", "'")
+    if w.endswith("'s"):
+        w = w[:-2]
+    w = w.replace("'", "")
+    if len(w) > 4 and w.endswith("ies"):
+        return w[:-3] + "y"
+    if len(w) > 4 and w.endswith("ied"):
+        return w[:-3] + "y"
+    if len(w) > 5 and w.endswith("ing"):
+        w = w[:-3]
+    elif len(w) > 4 and w.endswith("ed"):
+        w = w[:-2]
+    elif len(w) > 4 and w.endswith("sses"):
+        w = w[:-2]
+    elif len(w) > 3 and w.endswith("s") and not w.endswith("ss"):
+        w = w[:-1]
+    # "stopping" -> "stopp" -> "stop", "fallen" stays
+    if len(w) > 3 and w[-1] == w[-2] and w[-1] not in "lsz":
+        w = w[:-1]
+    return w
+
+
+def tokenize(text: str) -> list[str]:
+    return re.findall(r"[a-z]+(?:['’][a-z]+)?", text.lower())
 
 
 class Guidance:
@@ -50,7 +100,7 @@ class Guidance:
         self.categories: list[Category] = [
             Category(
                 id=c["id"], type=c["type"], label=c["label"], emoji=c["emoji"],
-                keywords=c["keywords"], intro=c["intro"],
+                summary=c["summary"], keywords=c["keywords"], intro=c["intro"],
                 verses=[VerseEntry(**v) for v in c["verses"]], prayer=c["prayer"],
             )
             for c in raw["categories"]
@@ -58,43 +108,65 @@ class Guidance:
         self.by_id = {c.id: c for c in self.categories}
         self.crisis = raw["crisis"]
 
-        self._patterns = {c.id: [(k, _phrase_pattern(k)) for k in c.keywords] for c in self.categories}
-        self._crisis_patterns = [_phrase_pattern(k) for k in self.crisis["keywords"]]
+        # Every (keyword, its stems, category), longest phrases first.
+        self._phrases = sorted(
+            (
+                (kw, [stem(t) for t in tokenize(kw)], cat)
+                for cat in self.categories
+                for kw in cat.keywords
+            ),
+            key=lambda p: -len(p[1]),
+        )
+        self._crisis_phrases = [[stem(t) for t in tokenize(k)] for k in self.crisis["keywords"]]
 
     def get(self, category_id: str) -> Category | None:
         return self.by_id.get(category_id.lower())
 
+    @staticmethod
+    def _find(needle: list[str], hay: list[str], start: int = 0) -> int:
+        n = len(needle)
+        for i in range(start, len(hay) - n + 1):
+            if hay[i:i + n] == needle:
+                return i
+        return -1
+
     def is_crisis(self, text: str) -> bool:
-        t = _normalise(text)
-        return any(p.search(t) for p in self._crisis_patterns)
+        stems = [stem(t) for t in tokenize(text)]
+        return any(self._find(p, stems) >= 0 for p in self._crisis_phrases if p)
+
+    def _negated(self, raw_tokens: list[str], index: int) -> bool:
+        window = raw_tokens[max(0, index - NEGATION_WINDOW):index]
+        if any(t.replace("’", "'") in NEGATIONS for t in window):
+            return True
+        return " ".join(window[-2:]) == "no longer"
 
     def match(self, text: str) -> MatchResult:
-        """Score every category by keyword hits and return the best one.
+        raw_tokens = tokenize(text)
+        stems = [stem(t) for t in raw_tokens]
+        used = [False] * len(stems)
 
-        Multi-word phrases count for more than single words, since
-        "can't sleep" says more than "sleep" alone.
-        """
-        t = _normalise(text)
-        scored = []
-        for cat in self.categories:
-            hits = [k for k, p in self._patterns[cat.id] if p.search(t)]
-            score = sum(1 + k.count(" ") for k in hits)
-            # A user typing the category name itself ("lonely", "peace") is a strong signal.
-            if _phrase_pattern(cat.id).search(t):
-                score += 1
-            if score:
-                scored.append((score, cat, hits))
+        found: dict[str, Hit] = {}
+        for kw, kw_stems, cat in self._phrases:
+            if not kw_stems:
+                continue
+            pos = self._find(kw_stems, stems)
+            while pos >= 0:
+                span = range(pos, pos + len(kw_stems))
+                # The phrase itself may contain a negation ("not happy", "can't sleep"),
+                # so only look at words *before* it.
+                if not any(used[i] for i in span) and not self._negated(raw_tokens, pos):
+                    for i in span:
+                        used[i] = True
+                    hit = found.setdefault(cat.id, Hit(cat, 0, [], pos))
+                    hit.score += len(kw_stems)
+                    hit.keywords.append(kw)
+                    hit.first_position = min(hit.first_position, pos)
+                pos = self._find(kw_stems, stems, pos + 1)
 
-        if not scored:
-            return MatchResult(category=None, score=0)
+        if not found:
+            return MatchResult()
 
-        # Highest score wins; ties go to feelings first, then the order in guidance.json.
         order = {c.id: i for i, c in enumerate(self.categories)}
-        scored.sort(key=lambda s: (-s[0], s[1].type != "feeling", order[s[1].id]))
-        best_score, best, hits = scored[0]
-        return MatchResult(
-            category=best,
-            score=best_score,
-            matched_keywords=hits,
-            runners_up=[c for _, c, _ in scored[1:3]],
-        )
+        ranked = sorted(found.values(), key=lambda h: (-h.score, h.category.type != "feeling", order[h.category.id]))
+        top = sorted(ranked[:MAX_MATCHES], key=lambda h: h.first_position)
+        return MatchResult(hits=top, runners_up=[h.category for h in ranked[MAX_MATCHES:MAX_MATCHES + 2]])

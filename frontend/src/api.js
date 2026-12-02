@@ -34,3 +34,11 @@ export const matchText = (text, translation) =>
 
 export const getVerseOfTheDay = (translation) =>
   request(`/api/verse-of-the-day?translation=${translation}`);
+
+export const getBooks = () => request("/api/books");
+
+export const getChapter = (book, chapter, translation) =>
+  request(`/api/chapter/${encodeURIComponent(book)}/${chapter}?translation=${translation}`);
+
+export const getQuiz = (book, chapter, translation) =>
+  request(`/api/quiz/${encodeURIComponent(book)}/${chapter}?translation=${translation}`);
