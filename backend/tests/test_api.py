@@ -19,7 +19,7 @@ def test_single_verse_both_translations():
 
 def test_range_and_aliases():
     p = bible.get_passage("psalm 23:1-2", "kjv")
-    assert p.reference == "Psalms 23:1-2"
+    assert p.reference == "Psalm 23:1-2"
     assert "shepherd" in p.text and "green pastures" in p.text
 
 

@@ -22,7 +22,7 @@ from .models import (
 app = FastAPI(
     title="Bible App API",
     description="Tell it how you feel or what's on your mind, and get Bible verses, explanations, and a prayer.",
-    version="0.1.0",
+    version="0.2.0",
 )
 
 # The React dev server (Phase 2) runs on a different port, so allow it to call the API.

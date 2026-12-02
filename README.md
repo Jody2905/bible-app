@@ -1,8 +1,8 @@
-# Bible App
+# Lamp: a Bible app for how you feel
 
 Tell the app how you're feeling or what's on your mind, and it responds with Bible verses, a plain-language explanation of each one, and a prayer. Switch between the **King James Version (KJV)** and the **World English Bible (WEB)** at any time.
 
-> **Status:** Phase 1 (backend API) ✅ · Phase 2 (React frontend) next
+> **Status:** Phase 1 (backend API) ✅  Phase 2 (React frontend) ✅  Phase 3 next
 
 ## How it works
 
@@ -20,7 +20,7 @@ Tell the app how you're feeling or what's on your mind, and it responds with Bib
 - **Backend:** Python, FastAPI, Pydantic
 - **Data:** full KJV and WEB texts as compact JSON; curated guidance in `guidance.json`
 - **Tests:** pytest (28 tests)
-- **Frontend:** React + Vite *(Phase 2)*
+- **Frontend:** React 19 + Vite, plain CSS, self-hosted Literata and Instrument Sans fonts
 
 ## Project structure
 
@@ -39,7 +39,18 @@ bible-app/
 │   │   └── build_bible_data.py  # rebuilds bible/*.json from the original sources
 │   ├── tests/
 │   └── requirements.txt
-└── frontend/              # Phase 2
+└── frontend/
+    ├── src/
+    │   ├── App.jsx              # app state: question, translation, results
+    │   ├── api.js               # every call to the backend
+    │   ├── styles.css           # the whole look
+    │   └── components/
+    │       ├── Header.jsx       # wordmark + KJV/WEB switch
+    │       ├── Home.jsx         # "How are you feeling today?" + feeling/topic chips + verse for today
+    │       ├── CategoryPicker.jsx
+    │       └── Results.jsx      # verses, explanations, prayer, crisis and no-match screens
+    ├── .env.example
+    └── package.json
 ```
 
 ## Run it locally
@@ -54,7 +65,19 @@ uvicorn app.main:app --reload
 
 Open **http://127.0.0.1:8000/docs** to try every endpoint in your browser.
 
-Run the tests:
+Then, in a **second terminal**, start the frontend (needs [Node.js](https://nodejs.org) 20 or newer):
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open **http://localhost:5173**. The backend has to be running at the same time.
+
+If your backend runs somewhere other than `http://127.0.0.1:8000`, copy `frontend/.env.example` to `frontend/.env` and change `VITE_API_URL`.
+
+Run the backend tests:
 
 ```bash
 cd backend
@@ -85,6 +108,17 @@ curl -X POST http://127.0.0.1:8000/api/match \
 
 Everything the app says lives in `backend/data/guidance.json`. To add a new feeling or topic, copy an existing entry and change the `id`, `keywords`, `verses`, and `prayer`. The test `test_every_curated_reference_exists_in_both_translations` checks that every reference you add really exists in both Bibles.
 
+## Frontend features
+
+- Write how you feel in your own words, or tap a feeling or topic
+- KJV / WEB switch in the header; your choice is remembered, and the current results reload in the new translation
+- Each verse shows its reference, the text, a short explanation, and a **Copy verse** button
+- A prayer for every feeling and topic, plus "This might fit too" suggestions
+- Verse for today on the home screen
+- Gentle crisis screen with real help when someone writes about wanting to die or hurt themselves
+- Works on phones, supports keyboard navigation and screen readers, respects reduced-motion settings
+- The browser back button returns to the start screen
+
 ## Bible text sources
 
 Both translations are in the **public domain**.
@@ -96,6 +130,6 @@ The WEB leaves out a few verses that most modern translations treat as later add
 ## Roadmap
 
 - [x] **Phase 1:** FastAPI backend, KJV/WEB data, keyword matcher, curated guidance, tests
-- [ ] **Phase 2:** React frontend: mood picker, free-text box, translation switcher, results page
-- [ ] **Phase 3:** Favourites, verse of the day on the home screen, share a verse
+- [x] **Phase 2:** React frontend: feelings picker, text box, translation switch, results page
+- [ ] **Phase 3:** Save favourite verses, share a verse as an image, prayer journal
 - [ ] **Phase 4:** Deploy (backend on Render/Railway, frontend on GitHub Pages/Vercel)

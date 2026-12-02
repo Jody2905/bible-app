@@ -98,5 +98,7 @@ class Bible:
         if not text:
             raise BibleReferenceError(f"{book} {chapter}:{start} isn't included in the {translation.upper()}")
 
-        normalised = f"{book} {chapter}:{start}" + (f"-{end}" if end != start else "")
+        # A single psalm is "Psalm 23", even though the book is "Psalms".
+        display_book = "Psalm" if book == "Psalms" else book
+        normalised = f"{display_book} {chapter}:{start}" + (f"-{end}" if end != start else "")
         return Passage(normalised, book, chapter, start, end, translation, text)
