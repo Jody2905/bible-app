@@ -1,0 +1,877 @@
+{
+  "categories": [
+    {
+      "id": "anxious",
+      "type": "feeling",
+      "label": "Anxious",
+      "emoji": "😟",
+      "keywords": [
+        "anxious",
+        "anxiety",
+        "worry",
+        "worried",
+        "worrying",
+        "nervous",
+        "stressed",
+        "stress",
+        "stressful",
+        "panic",
+        "panicking",
+        "uneasy",
+        "on edge",
+        "can't stop thinking",
+        "overthinking"
+      ],
+      "intro": "Worry has a way of making the future feel heavier than today. These verses invite you to hand that weight to God, one thing at a time.",
+      "verses": [
+        {
+          "ref": "Philippians 4:6-7",
+          "note": "Paul doesn't say 'just stop worrying.' He gives a swap: turn each worry into a prayer, add thanks, and God's peace stands guard over your heart and mind."
+        },
+        {
+          "ref": "1 Peter 5:7",
+          "note": "You're invited to throw your cares onto God, not because they're small, but because He genuinely cares about you."
+        },
+        {
+          "ref": "Matthew 6:34",
+          "note": "Jesus reminds us that today has enough in it. You don't have to carry tomorrow's problems before they arrive."
+        },
+        {
+          "ref": "Isaiah 26:3",
+          "note": "Peace grows where our attention rests. Keeping your mind on God, rather than on every 'what if', brings a steady kind of calm."
+        }
+      ],
+      "prayer": "Lord, my mind is racing and my heart feels heavy. I bring You every worry I'm holding, especially the ones I keep picking back up. Thank You that You care for me. Please give me Your peace that goes beyond what I can understand, and help me take today one step at a time. Amen."
+    },
+    {
+      "id": "sad",
+      "type": "feeling",
+      "label": "Sad",
+      "emoji": "😢",
+      "keywords": [
+        "sad",
+        "sadness",
+        "feeling down",
+        "depressed",
+        "low",
+        "unhappy",
+        "crying",
+        "cry",
+        "cried",
+        "tears",
+        "heartbroken",
+        "broken hearted",
+        "brokenhearted",
+        "blue",
+        "miserable",
+        "hurt",
+        "hurting"
+      ],
+      "intro": "Sadness isn't a sign of weak faith. Scripture is full of people who wept, and God met them right there.",
+      "verses": [
+        {
+          "ref": "Psalm 34:18",
+          "note": "God doesn't keep His distance when you're hurting. He draws especially near to the brokenhearted."
+        },
+        {
+          "ref": "Psalm 30:5",
+          "note": "Nights can be long, but they aren't permanent. This verse holds out the promise that joy will come again."
+        },
+        {
+          "ref": "Psalm 42:11",
+          "note": "The writer talks honestly to his own soul: 'Why are you so down?' Then he chooses to hope in God anyway. You can do the same."
+        },
+        {
+          "ref": "Revelation 21:4",
+          "note": "This is the end of the story: a day when God Himself wipes away every tear and sorrow is gone for good."
+        }
+      ],
+      "prayer": "Father, I feel sad and I don't always have words for it. Thank You that You are close to the brokenhearted, which means You are close to me right now. Hold me in this season, comfort me, and remind me that joy will come again. Amen."
+    },
+    {
+      "id": "lonely",
+      "type": "feeling",
+      "label": "Lonely",
+      "emoji": "🫂",
+      "keywords": [
+        "lonely",
+        "loneliness",
+        "alone",
+        "isolated",
+        "by myself",
+        "no friends",
+        "nobody",
+        "no one",
+        "left out",
+        "forgotten",
+        "abandoned",
+        "unwanted",
+        "invisible",
+        "rejected"
+      ],
+      "intro": "Feeling alone can be one of the hardest things to carry. These verses are reminders that you are seen and never truly by yourself.",
+      "verses": [
+        {
+          "ref": "Deuteronomy 31:6",
+          "note": "Moses spoke this to people about to face something new and scary. God's promise was simple: He will not leave you or forsake you."
+        },
+        {
+          "ref": "Hebrews 13:5",
+          "note": "The same promise is repeated in the New Testament, so it's for you too. Whatever else changes, God's presence doesn't."
+        },
+        {
+          "ref": "Psalm 68:6",
+          "note": "God has a heart for the lonely and loves to place them in families and community. Ask Him to lead you to your people."
+        },
+        {
+          "ref": "Matthew 28:20",
+          "note": "Jesus' last words in Matthew are a promise: 'I am with you always.' That includes today."
+        }
+      ],
+      "prayer": "Lord, I feel alone right now. Thank You that You see me and that You promised never to leave me. Be close to me today. Please bring good, faithful people into my life, and give me the courage to reach out too. Amen."
+    },
+    {
+      "id": "afraid",
+      "type": "feeling",
+      "label": "Afraid",
+      "emoji": "😨",
+      "keywords": [
+        "afraid",
+        "fear",
+        "fearful",
+        "scared",
+        "terrified",
+        "frightened",
+        "scary",
+        "danger",
+        "unsafe",
+        "threatened",
+        "nightmare",
+        "nightmares",
+        "dread"
+      ],
+      "intro": "'Do not be afraid' is one of the most repeated commands in the Bible, and it almost always comes with a reason: God is with you.",
+      "verses": [
+        {
+          "ref": "Isaiah 41:10",
+          "note": "Notice all the promises packed in here: I am with you, I am your God, I will strengthen you, help you, and hold you up."
+        },
+        {
+          "ref": "Psalm 23:4",
+          "note": "The valley is still dark, but you aren't walking through it alone. The Shepherd is right there with you."
+        },
+        {
+          "ref": "Psalm 56:3",
+          "note": "David didn't pretend he wasn't afraid. He said, 'When I am afraid, I will trust You.' Fear and faith can exist together."
+        },
+        {
+          "ref": "2 Timothy 1:7",
+          "note": "Fear doesn't come from God. What He gives instead is power, love, and a sound, steady mind."
+        }
+      ],
+      "prayer": "God, I'm afraid. I give You this fear and ask You to be my strength. Thank You that You are with me and You are holding me up. Replace my fear with Your peace and help me trust You with what I can't control. Amen."
+    },
+    {
+      "id": "angry",
+      "type": "feeling",
+      "label": "Angry",
+      "emoji": "😠",
+      "keywords": [
+        "angry",
+        "anger",
+        "mad",
+        "furious",
+        "frustrated",
+        "frustration",
+        "annoyed",
+        "irritated",
+        "rage",
+        "upset",
+        "bitter",
+        "resentful",
+        "resentment",
+        "fed up",
+        "pissed"
+      ],
+      "intro": "Anger itself isn't always wrong, but what we do with it matters. These verses help you slow down before it takes the wheel.",
+      "verses": [
+        {
+          "ref": "Ephesians 4:26-27",
+          "note": "You can be angry without sinning. The key is not letting it settle in overnight, where it can grow into something worse."
+        },
+        {
+          "ref": "James 1:19-20",
+          "note": "A practical order of operations: listen first, speak slowly, and be slow to get angry. Human anger rarely produces what God wants."
+        },
+        {
+          "ref": "Proverbs 15:1",
+          "note": "A gentle reply can calm a heated moment, while harsh words pour fuel on it. Your tone is a choice."
+        },
+        {
+          "ref": "Psalm 37:8",
+          "note": "Letting go of anger isn't weakness. Holding on to it mostly ends up hurting you."
+        }
+      ],
+      "prayer": "Lord, I'm angry and I feel it all through me. Help me not to say or do something I'll regret. Slow me down, help me listen, and show me what's really underneath this. Where I've been wronged, I trust You with justice. Give me Your peace. Amen."
+    },
+    {
+      "id": "weary",
+      "type": "feeling",
+      "label": "Tired & Weary",
+      "emoji": "😩",
+      "keywords": [
+        "tired",
+        "weary",
+        "exhausted",
+        "exhaustion",
+        "drained",
+        "burnt out",
+        "burned out",
+        "burnout",
+        "worn out",
+        "overwhelmed",
+        "no energy",
+        "can't keep going",
+        "too much",
+        "fatigue",
+        "sleepy",
+        "weak"
+      ],
+      "intro": "When you're running on empty, God doesn't ask you to try harder. He invites you to come and rest.",
+      "verses": [
+        {
+          "ref": "Matthew 11:28-30",
+          "note": "Jesus' invitation is to the tired and the overloaded. He offers rest and trades your heavy load for His lighter one."
+        },
+        {
+          "ref": "Isaiah 40:31",
+          "note": "Those who wait on the Lord get their strength renewed. Sometimes that means soaring; sometimes it just means not giving up."
+        },
+        {
+          "ref": "2 Corinthians 12:9",
+          "note": "Your weakness isn't a problem for God. It's exactly where His strength shows up most clearly."
+        },
+        {
+          "ref": "Galatians 6:9",
+          "note": "Doing good can be tiring. This is encouragement to keep going: the harvest is coming if you don't quit."
+        }
+      ],
+      "prayer": "Jesus, I'm tired in my body and in my soul. I come to You for the rest You promised. Take what's too heavy for me, renew my strength, and help me know what to put down and what to keep carrying. Amen."
+    },
+    {
+      "id": "grieving",
+      "type": "feeling",
+      "label": "Grieving",
+      "emoji": "🕊️",
+      "keywords": [
+        "grief",
+        "grieving",
+        "grieve",
+        "loss",
+        "lost someone",
+        "died",
+        "death",
+        "passed away",
+        "passed on",
+        "funeral",
+        "mourning",
+        "mourn",
+        "miss them",
+        "miss him",
+        "miss her",
+        "bereaved"
+      ],
+      "intro": "Grief is love that has nowhere to go. God doesn't rush you through it. He mourns with you and holds out real hope.",
+      "verses": [
+        {
+          "ref": "Matthew 5:4",
+          "note": "Jesus calls those who mourn 'blessed', not because loss is good, but because they will be comforted."
+        },
+        {
+          "ref": "Psalm 147:3",
+          "note": "God is described as a healer of broken hearts who carefully binds up wounds. He handles your pain gently."
+        },
+        {
+          "ref": "John 11:25-26",
+          "note": "Jesus said this to a grieving friend just before He wept with her. He is the resurrection and the life; death doesn't have the last word."
+        },
+        {
+          "ref": "1 Thessalonians 4:13-14",
+          "note": "Christians still grieve, but not 'as those who have no hope.' Because Jesus rose, we have hope of being reunited."
+        }
+      ],
+      "prayer": "Lord, my heart is aching from this loss. Thank You that You understand grief and that You are near to me in it. Comfort me, bind up my broken heart, and hold my memories gently. Fill me with the hope that death is not the end. Amen."
+    },
+    {
+      "id": "guilty",
+      "type": "feeling",
+      "label": "Guilty or Ashamed",
+      "emoji": "😔",
+      "keywords": [
+        "guilty",
+        "guilt",
+        "ashamed",
+        "shame",
+        "regret",
+        "regrets",
+        "messed up",
+        "mistake",
+        "mistakes",
+        "sinned",
+        "sin",
+        "failure",
+        "failed",
+        "unworthy",
+        "not good enough",
+        "can't forgive myself"
+      ],
+      "intro": "Guilt can push us away from God, but His heart is to bring us back. These verses show how complete His forgiveness is.",
+      "verses": [
+        {
+          "ref": "1 John 1:9",
+          "note": "Confession isn't about earning forgiveness. When we're honest with God, He is faithful to forgive and to make us clean."
+        },
+        {
+          "ref": "Romans 8:1",
+          "note": "For those in Christ there is no condemnation. Not less condemnation: none."
+        },
+        {
+          "ref": "Psalm 103:12",
+          "note": "East and west never meet. That's how far God removes our sins once they're forgiven."
+        },
+        {
+          "ref": "Isaiah 1:18",
+          "note": "God Himself invites us to talk it through, and promises that even the deepest stains can be washed white."
+        }
+      ],
+      "prayer": "Father, I've done things I'm not proud of, and I feel the weight of them. I confess them to You now. Thank You that You are faithful to forgive and that in Jesus there is no condemnation. Help me receive Your forgiveness, make things right where I can, and walk forward in freedom. Amen."
+    },
+    {
+      "id": "discouraged",
+      "type": "feeling",
+      "label": "Discouraged",
+      "emoji": "😞",
+      "keywords": [
+        "discouraged",
+        "hopeless",
+        "give up",
+        "giving up",
+        "stuck",
+        "pointless",
+        "nothing works",
+        "losing hope",
+        "lost hope",
+        "defeated",
+        "rejection",
+        "disappointed",
+        "disappointment",
+        "no way out"
+      ],
+      "intro": "When plans fall apart and progress feels slow, it's easy to lose heart. These verses lift your eyes to the God who isn't finished yet.",
+      "verses": [
+        {
+          "ref": "Jeremiah 29:11",
+          "note": "God spoke this to people in exile, in the middle of a hard season. His plans for them were still for good and for a hopeful future."
+        },
+        {
+          "ref": "Romans 8:28",
+          "note": "Not everything that happens is good, but God can work all things together for good for those who love Him."
+        },
+        {
+          "ref": "Joshua 1:9",
+          "note": "Courage here isn't a feeling you wait for. It's a decision based on one fact: God goes with you wherever you go."
+        },
+        {
+          "ref": "Romans 15:13",
+          "note": "God is called 'the God of hope.' This is a prayer that He would fill you with joy and peace until you overflow with hope."
+        }
+      ],
+      "prayer": "God of hope, I feel discouraged and it's hard to see the way forward. Remind me that You are still working, even when I can't see it. Give me courage for the next step and fill me with Your joy and peace until I overflow with hope again. Amen."
+    },
+    {
+      "id": "confused",
+      "type": "feeling",
+      "label": "Confused / Need Direction",
+      "emoji": "🧭",
+      "keywords": [
+        "confused",
+        "confusion",
+        "unsure",
+        "decision",
+        "decide",
+        "choice",
+        "choose",
+        "direction",
+        "guidance",
+        "don't know what to do",
+        "which way",
+        "lost",
+        "uncertain",
+        "crossroads",
+        "what should i do",
+        "wisdom"
+      ],
+      "intro": "Big decisions and unclear paths can leave you spinning. God promises wisdom to those who ask and guidance to those who trust Him.",
+      "verses": [
+        {
+          "ref": "Proverbs 3:5-6",
+          "note": "Trusting God fully, not just our own understanding, is how He makes our paths straight."
+        },
+        {
+          "ref": "James 1:5",
+          "note": "If you need wisdom, ask. God gives generously and doesn't make you feel foolish for asking."
+        },
+        {
+          "ref": "Psalm 32:8",
+          "note": "God promises personal guidance: to teach you, show you the way, and keep His eye on you as you go."
+        },
+        {
+          "ref": "Psalm 119:105",
+          "note": "A lamp lights up the next few steps, not the whole road. God's Word often guides that way: enough light for now."
+        }
+      ],
+      "prayer": "Lord, I don't know which way to go. I need Your wisdom, and You said You give it generously when we ask. Help me trust You more than my own understanding. Light up my next step, close the wrong doors, and give me peace about the right one. Amen."
+    },
+    {
+      "id": "grateful",
+      "type": "feeling",
+      "label": "Grateful",
+      "emoji": "🙏",
+      "keywords": [
+        "grateful",
+        "gratitude",
+        "thankful",
+        "thanks",
+        "thank god",
+        "blessed",
+        "blessing",
+        "blessings",
+        "appreciate",
+        "appreciative",
+        "praise"
+      ],
+      "intro": "Gratitude turns what we have into enough. Here are verses to help you put your thankfulness into words.",
+      "verses": [
+        {
+          "ref": "Psalm 107:1",
+          "note": "The reason to give thanks is God Himself: He is good, and His love lasts forever."
+        },
+        {
+          "ref": "1 Thessalonians 5:16-18",
+          "note": "Joy, prayer, and thanks 'in everything.' Not for every circumstance, but in every circumstance, because God is still God."
+        },
+        {
+          "ref": "James 1:17",
+          "note": "Every good gift in your life traces back to a generous Father who doesn't change."
+        },
+        {
+          "ref": "Psalm 100:4",
+          "note": "Thanksgiving is described as the gate into God's presence. Gratitude draws you close to Him."
+        }
+      ],
+      "prayer": "Father, thank You! You have been so good to me. Thank You for every blessing, the big ones and the ones I usually overlook. Help me keep a thankful heart, notice Your goodness every day, and share it with others. Amen."
+    },
+    {
+      "id": "joyful",
+      "type": "feeling",
+      "label": "Happy & Joyful",
+      "emoji": "😊",
+      "keywords": [
+        "happy",
+        "joy",
+        "joyful",
+        "glad",
+        "excited",
+        "good day",
+        "amazing",
+        "wonderful",
+        "celebrate",
+        "celebrating",
+        "good news",
+        "cheerful",
+        "delighted"
+      ],
+      "intro": "Joy is worth celebrating, and God delights in it too. These verses help you turn happiness into praise.",
+      "verses": [
+        {
+          "ref": "Psalm 118:24",
+          "note": "Today is a day God made. That alone is a reason to rejoice in it."
+        },
+        {
+          "ref": "Philippians 4:4",
+          "note": "Paul wrote this from prison. Joy 'in the Lord' doesn't depend on circumstances, so it's something you can keep."
+        },
+        {
+          "ref": "Psalm 16:11",
+          "note": "The fullest joy is found in God's presence. Your good day is a small taste of that."
+        },
+        {
+          "ref": "Nehemiah 8:10",
+          "note": "The joy of the Lord is strength. Enjoy this season, and let it strengthen you for the days ahead."
+        }
+      ],
+      "prayer": "Lord, my heart is full today and I want to thank You for it. This is a day You have made, and I rejoice in it. Thank You for every good thing. Let my joy point back to You and spill over to the people around me. Amen."
+    },
+    {
+      "id": "forgiveness",
+      "type": "topic",
+      "label": "Forgiveness",
+      "emoji": "🤝",
+      "keywords": [
+        "forgive",
+        "forgiveness",
+        "forgiving",
+        "forgave",
+        "betrayed",
+        "betrayal",
+        "hurt me",
+        "wronged",
+        "grudge",
+        "apology",
+        "apologize",
+        "reconcile",
+        "reconciliation",
+        "let go"
+      ],
+      "intro": "Forgiving someone doesn't mean what they did was okay. It means releasing the debt to God so it stops controlling you.",
+      "verses": [
+        {
+          "ref": "Ephesians 4:32",
+          "note": "We forgive others because God forgave us first. His forgiveness is both the model and the power for ours."
+        },
+        {
+          "ref": "Colossians 3:13",
+          "note": "Bearing with one another and forgiving is part of everyday life together, not just for the big wounds."
+        },
+        {
+          "ref": "Matthew 6:14-15",
+          "note": "Jesus ties receiving forgiveness and giving it closely together. A forgiven heart learns to forgive."
+        },
+        {
+          "ref": "Matthew 18:21-22",
+          "note": "Peter offered seven times as generous. Jesus said seventy times seven: forgiveness isn't something we keep count of."
+        }
+      ],
+      "prayer": "Lord, You know who has hurt me and how much. Forgiving them feels hard. Thank You for forgiving me so completely. Help me release this hurt and this person to You. Heal what was broken in me, and give me wisdom about what to do next. Amen."
+    },
+    {
+      "id": "love",
+      "type": "topic",
+      "label": "Love",
+      "emoji": "❤️",
+      "keywords": [
+        "love",
+        "loved",
+        "loving",
+        "unloved",
+        "relationship",
+        "relationships",
+        "marriage",
+        "married",
+        "boyfriend",
+        "girlfriend",
+        "husband",
+        "wife",
+        "dating",
+        "crush",
+        "romance"
+      ],
+      "intro": "The Bible says God is love, and it shows us what real love looks like, both His love for us and how we can love others.",
+      "verses": [
+        {
+          "ref": "1 Corinthians 13:4-7",
+          "note": "A practical picture of love: patient, kind, not proud, keeping no record of wrongs. A good checklist for any relationship."
+        },
+        {
+          "ref": "1 John 4:7-8",
+          "note": "Love comes from God. Loving others is one of the clearest signs that we know Him."
+        },
+        {
+          "ref": "Romans 8:38-39",
+          "note": "Nothing in all creation can separate you from God's love. Not your past, your fears, or anything still to come."
+        },
+        {
+          "ref": "John 15:12",
+          "note": "Jesus' command is to love each other the way He loves us: sacrificially and without conditions."
+        }
+      ],
+      "prayer": "God, thank You that You love me completely and nothing can separate me from Your love. Teach me to love others the way You love me: with patience, kindness, and grace. Bless my relationships and help me reflect Your love in them. Amen."
+    },
+    {
+      "id": "faith",
+      "type": "topic",
+      "label": "Faith & Doubt",
+      "emoji": "✝️",
+      "keywords": [
+        "faith",
+        "believe",
+        "belief",
+        "doubt",
+        "doubts",
+        "doubting",
+        "trust god",
+        "is god real",
+        "questioning",
+        "spiritual",
+        "closer to god",
+        "pray more",
+        "believe in god"
+      ],
+      "intro": "Faith isn't the absence of questions. It's choosing to trust God, often while still learning. These verses build that trust.",
+      "verses": [
+        {
+          "ref": "Hebrews 11:1",
+          "note": "Faith is confidence in what we hope for and certainty about what we can't yet see."
+        },
+        {
+          "ref": "Mark 9:24",
+          "note": "A desperate father said, 'I believe; help my unbelief!' Jesus didn't turn him away. Honest doubt can be brought to God."
+        },
+        {
+          "ref": "Romans 10:17",
+          "note": "Faith grows by hearing God's Word. Reading and listening to Scripture is how trust gets stronger."
+        },
+        {
+          "ref": "Matthew 17:20",
+          "note": "Even faith as small as a mustard seed can move mountains. It's the size of your God that matters, not the size of your faith."
+        }
+      ],
+      "prayer": "Lord, I believe; help my unbelief. You know my questions and my doubts. Thank You that You aren't afraid of them. Grow my faith as I read Your Word, and help me trust You more each day. Amen."
+    },
+    {
+      "id": "strength",
+      "type": "topic",
+      "label": "Strength",
+      "emoji": "💪",
+      "keywords": [
+        "strength",
+        "strong",
+        "courage",
+        "brave",
+        "hard time",
+        "difficult",
+        "struggle",
+        "struggling",
+        "challenge",
+        "exam",
+        "exams",
+        "test",
+        "interview",
+        "battle",
+        "fight",
+        "can't do this"
+      ],
+      "intro": "When a challenge feels bigger than you, these verses point you to a strength that doesn't run out.",
+      "verses": [
+        {
+          "ref": "Philippians 4:13",
+          "note": "Paul wrote this about learning to be content in good and bad times. Christ's strength carries you through whatever you're facing."
+        },
+        {
+          "ref": "Isaiah 40:29",
+          "note": "God gives power to the faint and increases strength for those who have none. Running low is not disqualifying."
+        },
+        {
+          "ref": "Psalm 46:1",
+          "note": "God is a refuge and strength, a help that's always available when trouble comes."
+        },
+        {
+          "ref": "Ephesians 6:10",
+          "note": "Be strong 'in the Lord.' The strength comes from Him, so you don't have to manufacture it yourself."
+        }
+      ],
+      "prayer": "Lord, what's in front of me feels bigger than I am. I need Your strength. Thank You that You give power to the weak and that You are my help in trouble. Steady me, give me courage, and carry me through. Amen."
+    },
+    {
+      "id": "peace",
+      "type": "topic",
+      "label": "Peace",
+      "emoji": "🕊",
+      "keywords": [
+        "peace",
+        "peaceful",
+        "calm",
+        "rest",
+        "quiet",
+        "restless",
+        "can't sleep",
+        "insomnia",
+        "chaos",
+        "noise",
+        "busy",
+        "settle"
+      ],
+      "intro": "God's peace isn't the absence of problems. It's His presence in the middle of them.",
+      "verses": [
+        {
+          "ref": "John 14:27",
+          "note": "Jesus gives a peace that's different from what the world offers. It doesn't depend on everything going right."
+        },
+        {
+          "ref": "Numbers 6:24-26",
+          "note": "One of the oldest blessings in Scripture, spoken over God's people. Receive it as His blessing over you today."
+        },
+        {
+          "ref": "Colossians 3:15",
+          "note": "Let Christ's peace 'rule' in your heart, like a referee who calls the shots when emotions run high."
+        },
+        {
+          "ref": "Psalm 4:8",
+          "note": "A verse for bedtime: you can lie down and sleep in peace, because God is the one keeping you safe."
+        }
+      ],
+      "prayer": "Lord Jesus, I need Your peace. Quiet the noise in my mind and calm my heart. Thank You that Your peace doesn't depend on my circumstances. Let it rule in my heart today, and help me rest in You tonight. Amen."
+    },
+    {
+      "id": "healing",
+      "type": "topic",
+      "label": "Healing",
+      "emoji": "🩹",
+      "keywords": [
+        "healing",
+        "heal",
+        "healed",
+        "sick",
+        "sickness",
+        "ill",
+        "illness",
+        "pain",
+        "hospital",
+        "surgery",
+        "diagnosis",
+        "disease",
+        "health",
+        "recovery",
+        "recover",
+        "injury",
+        "injured",
+        "doctor"
+      ],
+      "intro": "Whether the pain is in your body, your heart, or someone you love, you can bring it to God, the one who heals.",
+      "verses": [
+        {
+          "ref": "Jeremiah 17:14",
+          "note": "A simple, honest prayer you can make your own: 'Heal me, Lord, and I will be healed.'"
+        },
+        {
+          "ref": "Psalm 103:2-3",
+          "note": "David reminds his own soul not to forget God's goodness, including that He forgives and heals."
+        },
+        {
+          "ref": "Isaiah 53:5",
+          "note": "This prophecy about Jesus says that by His wounds we are healed. His suffering brings wholeness to ours."
+        },
+        {
+          "ref": "3 John 1:2",
+          "note": "John's prayer for his friend was for good health in body and soul. God cares about both."
+        }
+      ],
+      "prayer": "Lord, You are the God who heals. I bring this pain and sickness to You. Please bring healing, strength, and comfort. Guide the doctors and everyone caring for me or my loved one. Whatever happens, help me trust that You are near and You are good. Amen."
+    },
+    {
+      "id": "purpose",
+      "type": "topic",
+      "label": "Purpose",
+      "emoji": "🌱",
+      "keywords": [
+        "purpose",
+        "meaning",
+        "calling",
+        "career",
+        "job",
+        "work",
+        "future",
+        "goals",
+        "dreams",
+        "worth",
+        "worthless",
+        "why am i here",
+        "what's the point",
+        "school",
+        "studies",
+        "plans"
+      ],
+      "intro": "You were made on purpose, for a purpose. These verses speak to your worth and your calling.",
+      "verses": [
+        {
+          "ref": "Ephesians 2:10",
+          "note": "You are God's workmanship, His handiwork, created with good things already prepared for you to do."
+        },
+        {
+          "ref": "Jeremiah 1:5",
+          "note": "God knew Jeremiah and set him apart before he was born. You were known and wanted from the very start."
+        },
+        {
+          "ref": "Colossians 3:23",
+          "note": "Whatever your work or studies, do it wholeheartedly as for the Lord. That makes ordinary tasks meaningful."
+        },
+        {
+          "ref": "Micah 6:8",
+          "note": "When you're unsure of the big picture, start here: do justice, love mercy, and walk humbly with God."
+        }
+      ],
+      "prayer": "Father, thank You that You made me on purpose and for a purpose. When I'm unsure of my path, remind me of my worth in You. Show me the good works You've prepared for me, and help me do my work today wholeheartedly, as for You. Amen."
+    },
+    {
+      "id": "patience",
+      "type": "topic",
+      "label": "Patience & Waiting",
+      "emoji": "⏳",
+      "keywords": [
+        "patience",
+        "patient",
+        "waiting",
+        "wait",
+        "impatient",
+        "how long",
+        "delay",
+        "delayed",
+        "slow",
+        "not yet",
+        "unanswered",
+        "timing",
+        "when will"
+      ],
+      "intro": "Waiting is one of the hardest parts of faith. These verses remind you that God's timing is good, even when it's slow.",
+      "verses": [
+        {
+          "ref": "Psalm 27:14",
+          "note": "Waiting on God isn't passive. It takes courage and strength of heart, and it's worth it."
+        },
+        {
+          "ref": "Lamentations 3:25-26",
+          "note": "God is good to those who wait for Him. Quiet hope is something He honors."
+        },
+        {
+          "ref": "Romans 12:12",
+          "note": "Three habits for seasons of waiting: rejoice in hope, be patient in trouble, keep praying."
+        },
+        {
+          "ref": "Ecclesiastes 3:1",
+          "note": "There's a season for everything. The season you're in now isn't the only one you'll ever have."
+        }
+      ],
+      "prayer": "Lord, waiting is hard and I don't understand Your timing. Give me patience and courage while I wait. Help me trust that You are good and that You are working even now. Keep me hopeful and keep me praying. Amen."
+    }
+  ],
+  "crisis": {
+    "keywords": [
+      "suicide",
+      "suicidal",
+      "kill myself",
+      "end my life",
+      "end it all",
+      "want to die",
+      "don't want to live",
+      "dont want to live",
+      "better off dead",
+      "hurt myself",
+      "self harm",
+      "self-harm",
+      "cutting myself",
+      "no reason to live"
+    ],
+    "message": "It sounds like you're carrying something really heavy right now, and you don't have to carry it alone. Please reach out to someone who can help today: a trusted friend or family member, a pastor, or a doctor. If you are in danger or thinking about ending your life, call your local emergency number now. In the US you can call or text 988 (Suicide & Crisis Lifeline), and findahelpline.com lists free, confidential crisis lines in other countries.",
+    "verse_ref": "Psalm 34:18"
+  }
+}
