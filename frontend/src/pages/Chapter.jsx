@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ApiError, getChapter } from "../api.js";
+import { VerseActions } from "../components/VerseCard.jsx";
 import { chapterKey } from "../progress.js";
 import { chapterHref, href } from "../router.js";
 
@@ -16,8 +18,9 @@ function loadSize() {
 
 const title = (b, c) => `${b === "Psalms" ? "Psalm" : b} ${c}`;
 
-export default function Chapter({ book, chapter, highlight, translation, progress, onOpened, onMarkRead }) {
+export default function Chapter({ book, chapter, highlight, translation, progress, onOpened, onMarkRead, planBanner = null }) {
   const [data, setData] = useState(null);
+  const [selected, setSelected] = useState(null); // verse number tapped by the reader
   const [error, setError] = useState(null);
   const [size, setSize] = useState(loadSize);
 
@@ -30,6 +33,7 @@ export default function Chapter({ book, chapter, highlight, translation, progres
       .then((d) => {
         if (!active) return;
         setData({ ...d, requestKey: `${book}|${chapter}|${translation}` });
+        setSelected(null);
         onOpened(d.book, d.chapter);
       })
       .catch((e) => active && setError(e instanceof ApiError ? e.message : "Couldn't load this chapter."));
@@ -78,16 +82,38 @@ export default function Chapter({ book, chapter, highlight, translation, progres
         </div>
       </div>
 
+      {planBanner}
       <h1 className="chapter-title">{data.title}</h1>
-      <p className="chapter-sub">{data.translation.name}</p>
+      <p className="chapter-sub">{data.translation.name}. Tap a verse to save or share it.</p>
 
       <div className={`scripture size-${size}`}>
-        {data.verses.map((v) => (
-          <span key={v.number} id={`v${v.number}`} className={`v${Number(highlight) === v.number ? " is-highlight" : ""}`}>
-            <sup className="vnum">{v.number}</sup>
-            {v.text}{" "}
-          </span>
-        ))}
+        {data.verses.map((v) => {
+          const classes = ["v"];
+          if (Number(highlight) === v.number) classes.push("is-highlight");
+          if (selected === v.number) classes.push("is-selected");
+          const toggle = () => setSelected(selected === v.number ? null : v.number);
+          return (
+            <span
+              key={v.number}
+              id={`v${v.number}`}
+              className={classes.join(" ")}
+              role="button"
+              tabIndex={0}
+              aria-pressed={selected === v.number}
+              aria-label={`Verse ${v.number}`}
+              onClick={toggle}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  toggle();
+                }
+              }}
+            >
+              <sup className="vnum">{v.number}</sup>
+              {v.text}{" "}
+            </span>
+          );
+        })}
       </div>
 
       <section className="card finish">
@@ -118,6 +144,22 @@ export default function Chapter({ book, chapter, highlight, translation, progres
           )}
         </div>
       </section>
+
+      {selected && (() => {
+        const v = data.verses.find((x) => x.number === selected);
+        const reference = `${data.title}:${v.number}`;
+        // Rendered on <body> so it stays pinned to the bottom of the screen while you scroll.
+        return createPortal(
+          <div className="verse-sheet" role="region" aria-label={`Actions for ${reference}`}>
+            <div className="verse-sheet-head">
+              <p className="verse-sheet-ref">{reference}</p>
+              <button type="button" className="icon-button" onClick={() => setSelected(null)} aria-label="Close">×</button>
+            </div>
+            <VerseActions verse={{ reference, text: v.text }} translation={data.translation.id} />
+          </div>,
+          document.body
+        );
+      })()}
 
       <nav className="chapter-nav" aria-label="Chapters">
         {data.previous ? (

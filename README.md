@@ -4,7 +4,9 @@
 
 Abide is a Bible app for how you feel. Tell it what's on your heart in your own words, and it answers with Scripture, a plain-language explanation of each verse, and a prayer. You can also read the whole Bible chapter by chapter and take a short quiz after each one to help it stick. Switch between the **King James Version (KJV)** and the **World English Bible (WEB)** at any time.
 
-> **Status:** Phase 1 (backend) ✅  Phase 2 (frontend) ✅  Phase 3 (smarter matching, reader, quizzes, Abide redesign) ✅  Phase 4 (word-only choices, full-screen layout) ✅
+> **Status:** Complete: Phases 1 to 5 ✅
+
+**Live site:** https://jody2905.github.io/bible-app/
 
 ## Features
 
@@ -14,6 +16,14 @@ Abide is a Bible app for how you feel. Tell it what's on your heart in your own 
 - 4 curated verses per feeling/topic, each with a short explanation, plus a prayer
 - "Read the whole chapter" on every verse jumps to it in the reader, highlighted
 - A gentle crisis screen with real help if someone writes about wanting to die or hurt themselves
+
+**Save and share**
+- Save any verse, from your results or by tapping it while reading, and find it on the **Saved** page
+- Turn any verse into a 1080 × 1350 image (Night or Dawn style) to download or share straight from your phone
+
+**Reading plans**
+- Six plans: The Gospel of John (21 days), Psalms of comfort (7), Peace for anxious hearts (7), The life of Jesus in Mark (16), Proverbs in a month (31), Beginnings: Genesis 1 to 11 (11)
+- A day ticks off when you finish its chapter or take the quiz; "Read today's chapter" on the home screen
 
 **Fits any screen**
 - Phones: one column with a floating tab bar
@@ -44,12 +54,30 @@ It's rule-based (no AI), in `backend/app/guidance.py`:
 
 To improve matching, add phrases to the `keywords` list for a feeling or topic in `backend/data/guidance.json`.
 
+## Two ways it runs
+
+| | Local (`npm run dev`) | GitHub Pages (published site) |
+|---|---|---|
+| Data comes from | Your FastAPI backend at `127.0.0.1:8000` | Static files in `frontend/public/data/` |
+| Matching and quizzes run in | Python (`backend/app/`) | The browser (`frontend/src/engine/`), a JavaScript copy of the same rules |
+| Needs the backend running? | Yes | No |
+
+`frontend/src/api.js` picks the mode: if `VITE_API_URL` is set (it is, in `frontend/.env.development`), it calls the backend; otherwise it uses the in-browser engine. Tests in `frontend/src/engine/engine.test.js` check that the JavaScript matcher gives the same answers as the Python one.
+
+**If you change `guidance.json` or `quizzes.json`**, regenerate the static files so the website gets the change too:
+
+```bash
+cd backend
+python scripts/build_static_data.py
+```
+
 ## Tech stack
 
 - **Backend:** Python, FastAPI, Pydantic, pytest (42 tests)
-- **Frontend:** React 19 + Vite, plain CSS, self-hosted Literata and Instrument Sans fonts
+- **Frontend:** React 19 + Vite, plain CSS, self-hosted Literata and Instrument Sans fonts, Vitest (38 tests)
+- **Hosting:** GitHub Pages, deployed by GitHub Actions on every push to `main`
 - **Data:** full KJV and WEB texts as JSON; curated guidance and quizzes as JSON
-- **Saved in the browser:** chosen translation, text size, reading progress, quiz scores, streak
+- **Saved in the browser:** chosen translation, text size, reading progress, quiz scores, streak, saved verses, reading plans
 
 ## Project structure
 
@@ -66,19 +94,26 @@ bible-app/
 │   │   ├── bible/         # kjv.json, web.json (public domain)
 │   │   ├── guidance.json  # verses, explanations, prayers, keywords
 │   │   └── quizzes.json   # hand-written quiz questions
-│   ├── scripts/build_bible_data.py
+│   ├── scripts/
+│   │   ├── build_bible_data.py    # rebuilds bible/*.json from the original sources
+│   │   └── build_static_data.py   # exports data for the GitHub Pages site
 │   ├── tests/
 │   └── requirements.txt
+├── .github/workflows/deploy.yml   # builds and publishes to GitHub Pages
 └── frontend/
-    ├── public/abide.svg           # logo / favicon
+    ├── public/
+    │   ├── abide.svg              # logo / favicon
+    │   └── data/                  # static data for the Pages site (generated)
     └── src/
         ├── App.jsx                # routes and shared state
-        ├── api.js                 # every call to the backend
+        ├── api.js                 # backend mode or in-browser mode
+        ├── engine/                # in-browser matcher, quizzes and data loading (+ tests)
+        ├── data/plans.js          # reading plans
         ├── router.js              # tiny hash router (#/read/John/3)
         ├── progress.js            # reading progress, scores, streak
         ├── styles.css             # the whole look
-        ├── components/            # Logo, Header + tab bar, VerseCard, CategoryPicker
-        └── pages/                 # Today, Results, Books, Chapter, Quiz
+        ├── components/            # Logo, Header + tab bar, VerseCard, ShareImage, CategoryPicker
+        └── pages/                 # Today, Results, Books, Chapter, Quiz, Plans, Saved
 ```
 
 ## Run it locally
@@ -108,9 +143,15 @@ Open **http://localhost:5173**. If the backend runs somewhere else, copy `fronte
 **Tests:**
 
 ```bash
-cd backend
-pytest
+cd backend && pytest        # API, matcher, quizzes
+cd frontend && npm test     # in-browser engine matches the backend
 ```
+
+## Publishing to GitHub Pages
+
+One-time setup: on GitHub, open the repo's **Settings → Pages**, and under **Build and deployment → Source** choose **GitHub Actions**.
+
+After that, every `git push` to `main` runs the tests, builds the site and publishes it to **https://jody2905.github.io/bible-app/** (watch it in the repo's **Actions** tab). The published site doesn't need the backend.
 
 ## API
 
@@ -137,5 +178,4 @@ Both translations are in the **public domain**: KJV (`eng-kjv.osis.xml`) and WEB
 - [x] **Phase 2:** React frontend
 - [x] **Phase 3:** Smarter matching for longer sentences, Bible reader, chapter quizzes, progress and streaks, Abide redesign
 - [x] **Phase 4:** Word-only feeling/topic choices (no emojis); layout that fills any screen, from phones to wide monitors
-- [ ] **Phase 5:** Reading plans, save favourite verses, share a verse as an image
-- [ ] **Phase 6:** Deploy (backend on Render/Railway, frontend on Vercel/Netlify)
+- [x] **Phase 5:** Saved verses, share a verse as an image, reading plans, and GitHub Pages hosting

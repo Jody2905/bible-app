@@ -1,0 +1,82 @@
+{
+  "Genesis 1": [
+    { "prompt": "What did God create on the first day?", "options": ["Light", "The sun and moon", "Plants and trees", "The sea creatures"], "answer": 0, "explanation": "On day one God said “Let there be light” and separated the light from the darkness. The sun and moon came on day four.", "ref": "Genesis 1:3-5" },
+    { "prompt": "In whose image were human beings created?", "options": ["God's image", "The angels' image", "The animals' image", "Their own image"], "answer": 0, "explanation": "God created humankind in His own image, male and female. Every person carries that dignity.", "ref": "Genesis 1:27" },
+    { "prompt": "How did God describe everything He had made at the end of the sixth day?", "options": ["Very good", "Unfinished", "Good enough", "Perfectly quiet"], "answer": 0, "explanation": "After each day God saw that it was good, and on day six He looked at everything and called it very good.", "ref": "Genesis 1:31" }
+  ],
+  "Genesis 3": [
+    { "prompt": "Which creature tempted Eve to eat the forbidden fruit?", "options": ["The serpent", "A lion", "A raven", "A wolf"], "answer": 0, "explanation": "The serpent questioned what God had said and convinced Eve the fruit would make her like God.", "ref": "Genesis 3:1-5" },
+    { "prompt": "What did Adam and Eve use to cover themselves after they ate?", "options": ["Fig leaves sewn together", "Animal skins they made", "Palm branches", "Linen cloth"], "answer": 0, "explanation": "Their eyes were opened, they realised they were naked, and they sewed fig leaves together. Later God Himself made garments of skin for them (verse 21).", "ref": "Genesis 3:7" },
+    { "prompt": "What guarded the way to the tree of life after Adam and Eve left the garden?", "options": ["Cherubim and a flaming sword", "A high stone wall", "A great river", "A pillar of cloud"], "answer": 0, "explanation": "God placed cherubim and a flaming sword that turned every way at the east of Eden to guard the way to the tree of life.", "ref": "Genesis 3:24" }
+  ],
+  "Exodus 14": [
+    { "prompt": "What did Moses tell the frightened Israelites as Pharaoh's army approached?", "options": ["Stand still, the Lord will fight for you", "Run back to Egypt quickly", "Pick up swords and fight", "Hide in the mountains"], "answer": 0, "explanation": "Moses told them not to be afraid, to stand firm and see the Lord's salvation, because the Lord would fight for them.", "ref": "Exodus 14:13-14" },
+    { "prompt": "What did God use to drive the sea back all night?", "options": ["A strong east wind", "An earthquake", "A great fire", "Heavy hail"], "answer": 0, "explanation": "When Moses stretched out his hand, the Lord drove the sea back with a strong east wind all night and made dry land.", "ref": "Exodus 14:21" },
+    { "prompt": "What moved from in front of Israel to stand behind them, between them and the Egyptians?", "options": ["The pillar of cloud", "The ark of the covenant", "A line of soldiers", "A flock of birds"], "answer": 0, "explanation": "The angel of God and the pillar of cloud moved behind Israel, bringing darkness to the Egyptians and light to Israel.", "ref": "Exodus 14:19-20" }
+  ],
+  "Psalm 23": [
+    { "prompt": "What does David call the Lord in the first verse?", "options": ["My shepherd", "My king", "My rock", "My fortress"], "answer": 0, "explanation": "“The Lord is my shepherd.” A shepherd guides, feeds and protects his sheep, so David says he will lack nothing.", "ref": "Psalm 23:1" },
+    { "prompt": "Where does the Lord make David lie down?", "options": ["In green pastures", "By the seashore", "On a high mountain", "In a quiet temple"], "answer": 0, "explanation": "He makes me lie down in green pastures and leads me beside still waters: a picture of rest and provision.", "ref": "Psalm 23:2" },
+    { "prompt": "What will follow David all the days of his life?", "options": ["Goodness and mercy", "Trouble and sorrow", "Riches and honour", "His enemies"], "answer": 0, "explanation": "Goodness and mercy (or loving kindness) will follow him all his days, and he will live in the Lord's house forever.", "ref": "Psalm 23:6" }
+  ],
+  "Psalm 51": [
+    { "prompt": "What does David ask God to create in him?", "options": ["A clean heart", "A brave spirit", "A wise mind", "A strong body"], "answer": 0, "explanation": "“Create in me a clean heart, O God, and renew a right spirit within me.” David asks for a new start from the inside out.", "ref": "Psalm 51:10" },
+    { "prompt": "“Wash me, and I will be whiter than…” what?", "options": ["Snow", "Wool", "Milk", "Linen"], "answer": 0, "explanation": "David trusts that God's cleansing is complete: wash me and I will be whiter than snow.", "ref": "Psalm 51:7" },
+    { "prompt": "What sacrifice does God not despise?", "options": ["A broken and contrite heart", "A thousand rams", "Gold and silver", "A perfect record"], "answer": 0, "explanation": "God isn't after empty rituals. A heart that's honestly sorry and humble before Him is the sacrifice He welcomes.", "ref": "Psalm 51:16-17" }
+  ],
+  "Proverbs 3": [
+    { "prompt": "Trust in the Lord with all your heart, and do not lean on…?", "options": ["Your own understanding", "Your friends' advice", "Your wealth", "Your strength"], "answer": 0, "explanation": "Trust God completely rather than relying only on your own understanding, and He will direct your paths.", "ref": "Proverbs 3:5-6" },
+    { "prompt": "Along with your wealth, what does Proverbs 3 say to honour the Lord with?", "options": ["The first fruits of all your produce", "Your best clothes", "Long prayers in public", "Silence"], "answer": 0, "explanation": "Honour the Lord with your substance and the first fruits of your increase: giving Him the first and best, not the leftovers.", "ref": "Proverbs 3:9" },
+    { "prompt": "Who does the Lord correct, according to this chapter?", "options": ["Those He loves", "Only the wicked", "Kings and rulers", "Strangers"], "answer": 0, "explanation": "The Lord corrects those He loves, like a father with a son he delights in. His discipline is a sign of love.", "ref": "Proverbs 3:11-12" }
+  ],
+  "Isaiah 53": [
+    { "prompt": "By his stripes (wounds), what happens to us?", "options": ["We are healed", "We are punished", "We are forgotten", "We are made rich"], "answer": 0, "explanation": "The servant was wounded for our transgressions, and by his stripes we are healed. Christians see this fulfilled in Jesus.", "ref": "Isaiah 53:5" },
+    { "prompt": "Isaiah says all of us have gone astray like…?", "options": ["Sheep", "Wandering stars", "Lost children", "Wild horses"], "answer": 0, "explanation": "All we like sheep have gone astray, each turning to our own way, and the Lord laid on him the guilt of us all.", "ref": "Isaiah 53:6" },
+    { "prompt": "How did the servant respond when he was oppressed and afflicted?", "options": ["He did not open his mouth", "He called down fire", "He ran away", "He argued his case"], "answer": 0, "explanation": "Like a lamb led to the slaughter, he stayed silent. He didn't defend himself.", "ref": "Isaiah 53:7" }
+  ],
+  "Jonah 1": [
+    { "prompt": "God sent Jonah to Nineveh. Where did Jonah try to run to instead?", "options": ["Tarshish", "Jerusalem", "Egypt", "Babylon"], "answer": 0, "explanation": "Jonah went down to Joppa and boarded a ship for Tarshish, trying to flee from the presence of the Lord.", "ref": "Jonah 1:3" },
+    { "prompt": "Why did the sailors finally throw Jonah into the sea?", "options": ["Jonah told them the storm was because of him", "They found stolen goods on him", "He couldn't pay his fare", "He started a fight"], "answer": 0, "explanation": "Jonah admitted the storm was his fault and told them to throw him overboard so the sea would calm. They tried rowing first, then did as he said.", "ref": "Jonah 1:12-15" },
+    { "prompt": "What did the Lord prepare to swallow Jonah?", "options": ["A great fish", "A whirlpool", "A sea serpent", "A deep cave"], "answer": 0, "explanation": "The Lord prepared a great fish to swallow Jonah, and he was inside it three days and three nights.", "ref": "Jonah 1:17" }
+  ],
+  "Matthew 5": [
+    { "prompt": "Blessed are the peacemakers, for they will be called…?", "options": ["Children of God", "Kings of the earth", "Friends of the poor", "The wise"], "answer": 0, "explanation": "Peacemakers reflect God's own heart, so they will be called children (sons) of God.", "ref": "Matthew 5:9" },
+    { "prompt": "Jesus told His followers they are the salt of the earth and…?", "options": ["The light of the world", "The bread of life", "The rock of ages", "The fruit of the vine"], "answer": 0, "explanation": "You are the light of the world. Let your light shine so people see your good works and glorify your Father in heaven.", "ref": "Matthew 5:13-16" },
+    { "prompt": "What does Jesus say to do for your enemies?", "options": ["Love them and pray for them", "Avoid them completely", "Repay them fairly", "Warn others about them"], "answer": 0, "explanation": "Jesus raises the bar: love your enemies and pray for those who persecute you.", "ref": "Matthew 5:44" }
+  ],
+  "Matthew 6": [
+    { "prompt": "Where does Jesus tell us to store up treasures?", "options": ["In heaven", "In a safe place", "In the temple", "With family"], "answer": 0, "explanation": "Earthly treasures can be destroyed or stolen; treasures in heaven last. Where your treasure is, your heart will be too.", "ref": "Matthew 6:19-21" },
+    { "prompt": "What should we seek first?", "options": ["God's kingdom and His righteousness", "Food and clothing", "A good reputation", "Peace and quiet"], "answer": 0, "explanation": "Seek first God's kingdom and His righteousness, and the things we need will be added as well.", "ref": "Matthew 6:33" },
+    { "prompt": "Which creatures did Jesus point to as proof that God provides?", "options": ["The birds of the air", "The fish of the sea", "The cattle in the fields", "The bees in the hive"], "answer": 0, "explanation": "Birds don't sow or reap, yet the Father feeds them, and you are worth much more than they are.", "ref": "Matthew 6:26" }
+  ],
+  "Luke 15": [
+    { "prompt": "In the parable, how many sheep did the shepherd leave to look for the lost one?", "options": ["Ninety-nine", "Nine", "Forty", "Twelve"], "answer": 0, "explanation": "He leaves the ninety-nine to find the one that's lost, and heaven rejoices over one sinner who repents.", "ref": "Luke 15:4-7" },
+    { "prompt": "What did the woman in the second parable lose?", "options": ["A silver coin", "A ring", "A lamp", "A sheep"], "answer": 0, "explanation": "She had ten silver coins, lost one, lit a lamp and swept the house until she found it.", "ref": "Luke 15:8-10" },
+    { "prompt": "What did the father do when he saw his son coming home while still far away?", "options": ["Ran to him, hugged and kissed him", "Waited for him to apologise", "Sent a servant to question him", "Closed the gate"], "answer": 0, "explanation": "Filled with compassion, the father ran, embraced and kissed his son before the son had even finished his apology.", "ref": "Luke 15:20" }
+  ],
+  "John 3": [
+    { "prompt": "Who came to Jesus at night with questions?", "options": ["Nicodemus", "Peter", "Zacchaeus", "Lazarus"], "answer": 0, "explanation": "Nicodemus, a Pharisee and ruler of the Jews, came to Jesus by night.", "ref": "John 3:1-2" },
+    { "prompt": "Jesus told Nicodemus that to see the kingdom of God a person must be…?", "options": ["Born again", "Very wise", "Baptised as a child", "Born in Israel"], "answer": 0, "explanation": "Jesus said a person must be born again (or born from above), a new birth by the Spirit.", "ref": "John 3:3-7" },
+    { "prompt": "Why did God send His Son into the world, according to John 3:17?", "options": ["So the world could be saved through Him", "To judge the world", "To start a new kingdom on earth", "To replace the law"], "answer": 0, "explanation": "God did not send His Son to condemn the world, but so the world might be saved through Him.", "ref": "John 3:17" }
+  ],
+  "John 11": [
+    { "prompt": "Who did Jesus raise from the dead in this chapter?", "options": ["Lazarus", "Jairus' daughter", "The widow's son", "Stephen"], "answer": 0, "explanation": "Lazarus of Bethany, brother of Mary and Martha, was raised after Jesus called, “Lazarus, come out!”", "ref": "John 11:43-44" },
+    { "prompt": "How long had Lazarus been in the tomb when Jesus arrived?", "options": ["Four days", "One day", "A week", "Three hours"], "answer": 0, "explanation": "When Jesus arrived, Lazarus had already been in the tomb four days.", "ref": "John 11:17" },
+    { "prompt": "What did Jesus do in verse 35, the shortest verse in the Bible?", "options": ["He wept", "He prayed", "He sat down", "He sang"], "answer": 0, "explanation": "“Jesus wept.” Even knowing He would raise Lazarus, Jesus shared in the grief of His friends.", "ref": "John 11:35" }
+  ],
+  "Romans 8": [
+    { "prompt": "There is now no ____ for those who are in Christ Jesus.", "options": ["Condemnation", "Suffering", "Temptation", "Work"], "answer": 0, "explanation": "Romans 8 opens with this freedom: no condemnation for those in Christ Jesus.", "ref": "Romans 8:1" },
+    { "prompt": "For whom do all things work together for good?", "options": ["Those who love God", "Everyone, no matter what", "Those who never sin", "The wealthy"], "answer": 0, "explanation": "All things work together for good for those who love God and are called according to His purpose.", "ref": "Romans 8:28" },
+    { "prompt": "According to the end of the chapter, what can separate us from God's love?", "options": ["Nothing at all", "Serious sin", "Death", "Powerful enemies"], "answer": 0, "explanation": "Neither death nor life, angels nor rulers, nor anything in all creation can separate us from God's love in Christ.", "ref": "Romans 8:38-39" }
+  ],
+  "1 Corinthians 13": [
+    { "prompt": "Of faith, hope and love, which does Paul call the greatest?", "options": ["Love", "Faith", "Hope", "They are all equal"], "answer": 0, "explanation": "Faith, hope and love remain, and the greatest of these is love.", "ref": "1 Corinthians 13:13" },
+    { "prompt": "Without love, Paul says speaking in tongues makes him sound like…?", "options": ["A clanging (tinkling) cymbal", "A rushing wind", "A roaring lion", "A silent stone"], "answer": 0, "explanation": "Without love, even impressive gifts become empty noise, like sounding brass or a clanging cymbal.", "ref": "1 Corinthians 13:1" },
+    { "prompt": "Which of these does love NOT do?", "options": ["Boast about itself", "Rejoice in the truth", "Bear all things", "Hope all things"], "answer": 0, "explanation": "Love is patient and kind; it does not envy or boast, and it is not proud.", "ref": "1 Corinthians 13:4-7" }
+  ],
+  "Philippians 4": [
+    { "prompt": "Instead of being anxious, what does Paul tell us to do?", "options": ["Pray about everything, with thanksgiving", "Work harder", "Keep our worries to ourselves", "Wait until it passes"], "answer": 0, "explanation": "In everything, by prayer and petition with thanksgiving, let your requests be made known to God, and His peace will guard your heart.", "ref": "Philippians 4:6-7" },
+    { "prompt": "What has Paul learned to be in every situation, whether he has plenty or little?", "options": ["Content", "Rich", "Famous", "Busy"], "answer": 0, "explanation": "Paul learned the secret of being content in any circumstance, well fed or hungry.", "ref": "Philippians 4:11-12" },
+    { "prompt": "Complete the verse: “I can do all things through…”", "options": ["Christ who strengthens me", "hard work and patience", "the help of my friends", "my own wisdom"], "answer": 0, "explanation": "Paul's strength to face every situation came from Christ, who strengthens him.", "ref": "Philippians 4:13" }
+  ]
+}

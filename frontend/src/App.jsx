@@ -3,8 +3,10 @@ import { ApiError, getBooks, getCategories, getGuidance, matchText } from "./api
 import Header, { TabBar } from "./components/Header.jsx";
 import { BookList, ChapterPicker } from "./pages/Books.jsx";
 import Chapter from "./pages/Chapter.jsx";
+import { PlanBanner, PlanDetail, PlanList } from "./pages/Plans.jsx";
 import Quiz from "./pages/Quiz.jsx";
 import Results from "./pages/Results.jsx";
+import Saved from "./pages/Saved.jsx";
 import Today from "./pages/Today.jsx";
 import { useProgress } from "./progress.js";
 import { navigate, useRoute } from "./router.js";
@@ -111,6 +113,7 @@ export default function App() {
           progress={progress}
           onOpened={markOpened}
           onMarkRead={markRead}
+          planBanner={params.get("plan") ? <PlanBanner planId={params.get("plan")} book={book} chapter={Number(chapter)} /> : null}
         />
       );
     } else if (book) {
@@ -119,6 +122,12 @@ export default function App() {
     } else {
       page = <BookList books={books} progress={progress} />;
     }
+  } else if (section === "plans") {
+    activeTab = "plans";
+    page = parts[1] ? <PlanDetail id={parts[1]} /> : <PlanList />;
+  } else if (section === "saved") {
+    activeTab = "saved";
+    page = <Saved />;
   } else if (section === "quiz" && parts[1] && parts[2]) {
     activeTab = "read";
     page = <Quiz book={parts[1]} chapter={Number(parts[2])} translation={translation} onFinish={markRead} />;

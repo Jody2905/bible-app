@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getVerseOfTheDay } from "../api.js";
 import CategoryPicker from "../components/CategoryPicker.jsx";
+import { PLANS, dayTitle, planStatus } from "../data/plans.js";
 import { chapterHref } from "../router.js";
 
 function greeting() {
@@ -39,6 +40,9 @@ export default function Today({ translation, categories, categoriesError, onRetr
 
   const chaptersRead = Object.values(progress.chapters).filter((c) => c.done).length;
   const last = progress.lastRead;
+  const activePlan = PLANS.filter((p) => progress.plans[p.id])
+    .map((plan) => ({ plan, ...planStatus(plan, progress.chapters) }))
+    .find((p) => p.next >= 0);
 
   return (
     <div className="today">
@@ -97,21 +101,35 @@ export default function Today({ translation, categories, categoriesError, onRetr
 
         <article className="card journey">
           <h2 className="card-heading">Your reading</h2>
-          {last ? (
+          {activePlan ? (
             <>
               <p className="journey-line">
-                Pick up where you left off in <strong>{chapterTitle(last.book, last.chapter)}</strong>.
+                Day {activePlan.next + 1} of <strong>{activePlan.plan.title}</strong>: {dayTitle(activePlan.plan.days[activePlan.next])}
               </p>
-              <a className="btn btn-ghost" href={chapterHref(last.book, last.chapter)}>
-                Continue reading
+              <a
+                className="btn btn-gold"
+                href={`${chapterHref(activePlan.plan.days[activePlan.next].book, activePlan.plan.days[activePlan.next].chapter)}?plan=${activePlan.plan.id}`}
+              >
+                Read today's chapter
               </a>
+            </>
+          ) : last ? (
+            <>
+              <p className="journey-line">
+                Pick up where you left off in <strong>{chapterTitle(last.book, last.chapter)}</strong>, or start a reading plan.
+              </p>
+              <div className="journey-actions">
+                <a className="btn btn-ghost" href={chapterHref(last.book, last.chapter)}>Continue reading</a>
+                <a className="action action-link" href="#/plans">Browse plans</a>
+              </div>
             </>
           ) : (
             <>
-              <p className="journey-line">Read a chapter, then take a short quiz to remember it.</p>
-              <a className="btn btn-ghost" href={chapterHref("John", 1)}>
-                Start with John 1
-              </a>
+              <p className="journey-line">Follow a reading plan, one chapter a day, with a short quiz to help it stick.</p>
+              <div className="journey-actions">
+                <a className="btn btn-ghost" href="#/plans">Choose a plan</a>
+                <a className="action action-link" href={chapterHref("John", 1)}>Or start with John 1</a>
+              </div>
             </>
           )}
           {(chaptersRead > 0 || streak > 0) && (

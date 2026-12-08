@@ -1,10 +1,13 @@
-// Reading progress, quiz scores and the daily streak, saved in this browser.
-import { useCallback, useEffect, useState } from "react";
+// Everything Abide remembers, saved in this browser only:
+// chapters read, quiz scores, daily streak, saved verses and reading plans.
+import { createContext, createElement, useCallback, useContext, useEffect, useState } from "react";
 
 const KEY = "abide.progress";
-const EMPTY = { chapters: {}, lastRead: null, streak: { count: 0, lastDay: null } };
+const EMPTY = { chapters: {}, lastRead: null, streak: { count: 0, lastDay: null }, saved: [], plans: {} };
 
-const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD in local time
+const dayString = (d = new Date()) => d.toLocaleDateString("en-CA"); // YYYY-MM-DD, local time
+const today = () => dayString();
+const yesterday = () => dayString(new Date(Date.now() - 864e5));
 
 function load() {
   try {
@@ -15,15 +18,13 @@ function load() {
 }
 
 function bumpStreak(streak) {
-  const day = today();
-  if (streak.lastDay === day) return streak;
-  const yesterday = new Date(Date.now() - 864e5).toLocaleDateString("en-CA");
-  return { count: streak.lastDay === yesterday ? streak.count + 1 : 1, lastDay: day };
+  if (streak.lastDay === today()) return streak;
+  return { count: streak.lastDay === yesterday() ? streak.count + 1 : 1, lastDay: today() };
 }
 
 export const chapterKey = (book, chapter) => `${book} ${chapter}`;
 
-export function useProgress() {
+function useProgressState() {
   const [progress, setProgress] = useState(load);
 
   useEffect(() => {
@@ -51,12 +52,48 @@ export function useProgress() {
     });
   }, []);
 
-  // A streak only counts if you read today or yesterday.
-  const streak =
-    progress.streak.lastDay === today() ||
-    progress.streak.lastDay === new Date(Date.now() - 864e5).toLocaleDateString("en-CA")
-      ? progress.streak.count
-      : 0;
+  // Saved verses: one entry per reference + translation.
+  const isSaved = useCallback(
+    (reference, translation) => progress.saved.some((s) => s.reference === reference && s.translation === translation),
+    [progress.saved]
+  );
 
-  return { progress, streak, markOpened, markRead };
+  const toggleSaved = useCallback((verse) => {
+    setProgress((p) => {
+      const exists = p.saved.some((s) => s.reference === verse.reference && s.translation === verse.translation);
+      return {
+        ...p,
+        saved: exists
+          ? p.saved.filter((s) => !(s.reference === verse.reference && s.translation === verse.translation))
+          : [{ reference: verse.reference, text: verse.text, translation: verse.translation, savedOn: today() }, ...p.saved],
+      };
+    });
+  }, []);
+
+  const startPlan = useCallback((id) => {
+    setProgress((p) => ({ ...p, plans: { ...p.plans, [id]: { startedOn: today() } } }));
+  }, []);
+
+  const stopPlan = useCallback((id) => {
+    setProgress((p) => {
+      const plans = { ...p.plans };
+      delete plans[id];
+      return { ...p, plans };
+    });
+  }, []);
+
+  // A streak only counts if you read today or yesterday.
+  const streak = [today(), yesterday()].includes(progress.streak.lastDay) ? progress.streak.count : 0;
+
+  return { progress, streak, markOpened, markRead, isSaved, toggleSaved, startPlan, stopPlan };
+}
+
+const ProgressContext = createContext(null);
+
+export function ProgressProvider({ children }) {
+  return createElement(ProgressContext.Provider, { value: useProgressState() }, children);
+}
+
+export function useProgress() {
+  return useContext(ProgressContext);
 }
